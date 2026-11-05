@@ -1,6 +1,7 @@
 <!doctype html><html><head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <meta name="viewport" content="width=device-width, user-scalable=yes, minimum-scale=1.0, maximum-scale=10.0">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAyklEQVR4AUTNsWoCURCF4T+GbLYS7NKHQN4knV3qNOl8AUsbEQQR7cTGwtbCWsEXEEEEUVHUykLZRXHdVYTxKIoXvmFm7rncGF2zm47ZZ1l97WB8/Vo6bRaGocV4nBfYfcyh0ITT/rHlGXiD9XQMgyosV8Tjc6Iougd2euBIMa/Sk3/O5yOu6ypgmt/lKGtPRX+RYjj8xvd9Ba7zbASZLNCXV4FkEoIgUGC7Ac+Ddk4Xf1IXSCTAcRwFGhVoLbTcS01+KJVgMlELXAAAAP//Xgt/KwAAAAZJREFUAwClm0jJ54lqUQAAAABJRU5ErkJggg==">
 <title>Midit</title>
 <script src="/conet.js"></script>
 <script src="/sound.js"></script>
@@ -50,8 +51,10 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
   }
   
   function init() {
-    
+    //---
+    //Conet.logCheckInit({top:'470px'});
     data={};let b=document.createElement('button');ta=document.createElement('textarea');
+    ta.name='musicdata';
     Conet.initJsonTa({c:ta});
     b.innerHTML='Record Midi';
     b.onclick=function() {
@@ -61,7 +64,7 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
       
       function onMIDISuccess(midiAccess) {
         //---
-        console.log('MIDI ready!');
+        Conet.log('MIDI ready!');
         midi = midiAccess; // store in the global (in real usage, would probably keep in an object instance)
         let t0=0;
         
@@ -108,8 +111,13 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
       }
       
       function onMIDIFailure(msg) {
-        console.error(`Failed to get MIDI access - ${msg}`);
+        //---
+        Conet.log(`Failed to get MIDI access - ${msg}`);
+        this.disabled=false;
+        //---
       }
+      
+      //onMIDIFailure('testerr');
       
       navigator.requestMIDIAccess().then(onMIDISuccess, onMIDIFailure);
       this.disabled=true;
@@ -244,7 +252,7 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
     function() {
       //---
       let c=document.createElement('span');c.style.fontSize='12px';
-      let version='v.0.642 ';//FOLDORUPDATEVERSION
+      let version='v.0.670 ';//FOLDORUPDATEVERSION
       c.innerHTML=version;
       document.body.appendChild(c);
       let count=0;
@@ -577,7 +585,7 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
         //let a=JSON.parse('['+ta.value+']')
         let d=data,//JSON.parse(ta.value),
             a=d.notes;
-        if (a.length==0) return;
+        if (a.length==0) { svg.div.innerHTML='';return; }
         let t=-a[0][0];
         //data=d;
         let openNotes={},n0=1000,n1=-1000,t1=0,ni=-1;
@@ -652,6 +660,13 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
     }
     ;
     
+    //document.body.appendChild(document.createElement('br'));
+    let c=document.createElement('div');//c.innerHTML='Logs';
+    c.style.fontSize='12px';
+    document.body.appendChild(c);
+    Conet.logCheckInit({c:c});
+    
+    
     //---init menu
     (function() {
       //---
@@ -659,12 +674,14 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
       
       serialize:function(fn) {
         //---
+        Conet.log('Serializing '+fn+'.');
         return serialize(data);
         //...
       }
       
       ,load:function(ps) {
         //---
+        Conet.log('Loading '+ps.fn+'.');
         ta.value=ps.data;
         data=JSON.parse(ps.data);
         canvas.render();
@@ -680,7 +697,7 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
           canvas.render();
           
           //delRibbon();//---temp for test
-          //onet.log('Loaded '+fn+'.');
+          Conet.log('Loaded '+fn+'.');
           //...
         }
         })
@@ -688,7 +705,7 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
       }
       ,savef:function(fn) {
         Conet.upload({fn:fn,data:serialize(data)});
-        //onet.log('Saved '+fn+'.');
+        Conet.log('Saved '+fn+'.');
         //...
       }
       ,newf:clear
@@ -849,25 +866,29 @@ button { font-size:20px;margin-right:4px;margin-bottom:4px; }
 
 </body>
 </html><script>
-//fr o,17
-//fr o,17,8
-//fr o,17,8,4,4
-//fr o,17,8,4,4,5
-//fr o,17,8,63,26
-//fr o,17,8,63,28
-//fr o,17,8,63,30
-//fr o,17,8,63,32
-//fr o,17,8,63,34
-//fr o,17,8,63,37
-//fr o,17,8,63,42
-//fr o,17,8,63,45
-//fr o,17,8,63,50
-//fr o,17,8,63,53
-//fr o,17,8,67
-//fr o,17,8,67,3
-//fr o,17,8,67,5
-//fr o,17,8,67,7
-//fr o,17,8,67,7,1
-//fr o,17,8,67,8
-//fr o,17,8,67,20
-//fr p,16,108
+//fr o,18
+//fr o,18,4
+//fr o,18,8
+//fr o,18,8,6,4
+//fr o,18,8,6,4,5
+//fr o,18,8,6,6
+//fr o,18,8,65
+//fr o,18,8,65,26
+//fr o,18,8,65,28
+//fr o,18,8,65,30
+//fr o,18,8,65,32
+//fr o,18,8,65,34
+//fr o,18,8,65,37
+//fr o,18,8,65,42
+//fr o,18,8,65,45
+//fr o,18,8,65,50
+//fr o,18,8,65,53
+//fr o,18,8,65,55
+//fr o,18,8,76
+//fr o,18,8,76,3
+//fr o,18,8,76,5
+//fr o,18,8,76,7
+//fr o,18,8,76,7,1
+//fr o,18,8,76,8
+//fr o,18,8,76,20
+//fr p,49,369

@@ -15,8 +15,11 @@ body {
   background-color: #777;
 }
 
+.countercontainer { margin-left:6px; }
+.countercontainer img { zoom:0.65;margin-top:2px;margin-bottom:-4px; }
+
 </style>
-<title>Pl4n3 projects</title>
+<title>Pl4n3 things</title>
 <script src="/conet.js"></script>
 </head>
 
@@ -26,772 +29,954 @@ body {
 (function() {
   //...
   
-  let url=Conet.parseUrl(),path=url.path;
+  let url=Conet.parseUrl(),path=url.path,withRecent=1,doFilterAnim=false;
   
-  //todo: integrate old util/staticHub.htm
-  let bgt='rgba(230,230,230,0.85)';//rgba(200,200,200,0.85)
-  //let bgt='rgba(187,187,187,0.85)';//rgba(200,200,200,0.85)
-  
-  let cells,pathDescr,minHeight='150px',cont=document.body;
-  
-  if (1) /* navbar */ {
-    //---
-    let nav=document.createElement('div');
-    nav.innerHTML='<img src="/blog/img/180611.png" width=20 style="vertical-align:text-top;"/> Pl4n3 projects';
-    let s=nav.style;
-    s.background='#dd8';
-    s.borderRadius='0px 0.5em 0.5em';
-    s.border='1px solid #444444';
-    s.padding='4px';
-    s.margin='4px';
-    s.marginBottom='2px';
-    s.boxShadow='2px 2px 2px #555555';
-    s.fontSize='1.4em';
+  function grid(ps) {
+    //----
+    path=ps.path;
     
-    s.position='fixed';
-    s.top='-40px';
-    s.width='calc( 100% - 17px )';
-    s.transition='top 0.3s';
-    //s.display='block';
+    //todo: integrate old util/staticHub.htm
+    let bgt='rgba(230,230,230,0.85)';//rgba(200,200,200,0.85)
+    //let bgt='rgba(187,187,187,0.85)';//rgba(200,200,200,0.85)
     
-    document.body.appendChild(nav);
-    cont=document.createElement('div');
-    document.body.appendChild(cont);
+    let cells,pathDescr,minHeight='150px',cont=document.body;
     
-    let prevScrollpos=window.pageYOffset;
-    window.onscroll=function() {
-      let currentScrollPos=window.pageYOffset;
-      //onsole.log(currentScrollPos);
-      if ((prevScrollpos>currentScrollPos)&&(currentScrollPos>20)) {
-        s.top='0';
-      } else {
-        s.top='-40px';
+    if (1) /* navbar */ {
+      //---
+      let nav=document.createElement('div');
+      nav.innerHTML='<img src="/blog/img/180611.png" width=20 style="vertical-align:text-top;"/> Pl4n3 projects';
+      let s=nav.style;
+      s.background='#dd8';
+      s.borderRadius='0px 0.5em 0.5em';
+      s.border='1px solid #444444';
+      s.padding='4px';
+      s.margin='4px';
+      s.marginBottom='2px';
+      s.boxShadow='2px 2px 2px #555555';
+      s.fontSize='1.4em';
+      
+      s.position='fixed';
+      s.top='-40px';
+      s.width='calc( 100% - 17px )';
+      s.transition='top 0.3s';
+      //s.display='block';
+      
+      document.body.appendChild(nav);
+      cont=document.createElement('div');
+      document.body.appendChild(cont);
+      
+      let prevScrollpos=window.pageYOffset;
+      window.onscroll=function() {
+        let currentScrollPos=window.pageYOffset;
+        //onsole.log(currentScrollPos);
+        if ((prevScrollpos>currentScrollPos)&&(currentScrollPos>20)) {
+          s.top='0';
+        } else {
+          s.top='-40px';
+        }
+        prevScrollpos = currentScrollPos;
       }
-      prevScrollpos = currentScrollPos;
-    }
-    //...
-  }
-  
-  
-  if (path=='blockbuild') /* */ {
-    //---
-    pathDescr='Build scenes of blocks and walk through them, isometric or 3rd-person view. Optional with megabonk rendering (mb).';
-    cells=[
-    
-    {descr:'Roof blending out in iso-view.',
-    link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/gameFreeWalkShoot0.json&isoview=0&px=1014&py=390&pz=-611&ay=2.3',
-    linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
-    img:'/anim/blockBuild/thirdPerson.jpg',
-    bgt:'rgba(230,230,230,0.6)',
-    }
-    
-    ,{descr:'Fog test',
-    link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/fogTest.json',
-    linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
-    img:'/anim/blockBuild/fog.jpg',
-    bgt:'rgba(230,230,230,0.6)',
-    }
-    
-    ,{descr:'Tree, house with mobs.',
-    link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/houseAndTree.json',
-    linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
-    img:'/anim/blockBuild/treeHouseMobs.jpg',
-    bgt:'rgba(230,230,230,0.6)',
+      //...
     }
     
     
-    ,{descr:'Tree',
-    link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/trees0.json',
-    linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
-    img:'/anim/blockBuild/tree.jpg',
-    bgt:'rgba(230,230,230,0.6)',
+    if (path=='blockbuild') /* */ {
+      //---
+      pathDescr='Build scenes of blocks and walk through them, isometric or 3rd-person view. Optional with megabonk rendering (mb).';
+      cells=[
+      
+      {descr:'Roof blending out in iso-view.',
+      link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/gameFreeWalkShoot0.json&isoview=0&px=1014&py=390&pz=-611&ay=2.3',
+      linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
+      img:'/anim/blockBuild/thirdPerson.jpg',
+      bgt:'rgba(230,230,230,0.6)',
+      }
+      
+      ,{descr:'Fog test',
+      link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/fogTest.json',
+      linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
+      img:'/anim/blockBuild/fog.jpg',
+      bgt:'rgba(230,230,230,0.6)',
+      }
+      
+      ,{descr:'Tree, house with mobs.',
+      link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/houseAndTree.json',
+      linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
+      img:'/anim/blockBuild/treeHouseMobs.jpg',
+      bgt:'rgba(230,230,230,0.6)',
+      }
+      
+      
+      ,{descr:'Tree',
+      link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/trees0.json',
+      linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
+      img:'/anim/blockBuild/tree.jpg',
+      bgt:'rgba(230,230,230,0.6)',
+      }
+      
+      ,{descr:'Light within architecture',
+      link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/lightCenter.json',
+      linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
+      img:'/anim/blockBuild/lightCenter.jpg',
+      bgt:'rgba(230,230,230,0.6)',
+      }
+      
+      ];
+      //...
     }
-    
-    ,{descr:'Light within architecture',
-    link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/lightCenter.json',
-    linkAdd:[{text:'(mb)',add:'&megabonk=1'}],
-    img:'/anim/blockBuild/lightCenter.jpg',
-    bgt:'rgba(230,230,230,0.6)',
+    else if (path=='editxr') /* */ {
+      //---
+      pathDescr='3D game and animation experiments, running optionally with XR. All use <a href="https://threejs.org/">three.js</a>'
+        +', some <a href="https://schteppe.github.io/cannon.js/">cannon.js</a>.';
+      minHeight=undefined;
+      cells=[
+      
+      {descr:'Dark place.<br>'
+      +'<a href="/test/webvr/edit.htm?file=file:action/cannCylSimple&editMode=0&scaleCfgI=1&hudPos=Away">► Away</a> '
+      +'<a href="/test/webvr/edit.htm?file=file:action/cannCylSimple&editMode=0&scaleCfgI=0&hudPos=Away">► Near</a>'
+      ,conet:1
+      },
+      
+      {descr:'O5tris.<br>'
+      +'<a href="/test/webvr/edit.htm?file=file:action/o5tris&editMode=0&scaleCfgI=1&hudPos=Away">► Away</a> '
+      +'<a href="/test/webvr/edit.htm?file=file:action/o5tris&editMode=0&scaleCfgI=0&hudPos=Away">► Near</a>'
+      ,conet:1
+      ,minHeight:''
+      },
+      
+      
+      {descr:'Action0.<br>'
+      +'<a href="/test/webvr/edit.htm?file=file:action0&editMode=0&scaleCfgI=1&hudPos=Away">► Away</a> '
+      +'<a href="/test/webvr/edit.htm?file=file:action0&editMode=0&scaleCfgI=0&hudPos=Away">► Near</a>'
+      ,conet:1
+      ,minHeight:''
+      },
+      
+      {descr:'Megabonk inspired vertical maze.<br>'
+      +'<a href="/test/webvr/edit.htm?file=file:bricksMegab0&editMode=0&scaleCfg=1&hudPos=Away&pathsMegabonk=1">► Away</a> '
+      +'<a href="/test/webvr/edit.htm?file=file:bricksMegab0&editMode=0&scaleCfgI=0&hudPos=Away&pathsMegabonk=1">► Near</a>',
+      date:'2025-11-12',
+      img:'/blog/hub/megabonkMaze.gif',
+      minHeight:'150px',
+      //link:'/test/webvr/edit.htm?file=file:bricksMegab0&editMode=0&scaleCfg=1&hudPos=Away&pathsMegabonk=1',
+      //minHeight:'',
+      },
+      
+      
+      {descr:'Sculpted landscape with caves.<br>'
+      +'<a href="/test/webvr/edit.htm?file=file:sculptCann&editMode=0&scaleCfg=1&hudPos=Away">► Away</a> '
+      +'<a href="/test/webvr/edit.htm?file=file:sculptCann&editMode=0&scaleCfgI=0&hudPos=Away">► Near</a>',
+      img:'/blog/hub/editxr/sculptCann.jpg',
+      minHeight:'150px',
+      date:'2025-05-03',
+      //link:'/test/webvr/edit.htm?file=file:sculptCann&editMode=0&scaleCfg=1&hudPos=Away',
+      //minHeight:'',
+      },
+      
+      {descr:'Wave animation, inspired by <a href="https://x.com/flockaroo/status/1894088185019318565">this</a>.',
+      link:'/test/webvr/edit.htm?file=file:wave',
+      img:'/blog/hub/editxr/waves.jpg',
+      minHeight:'150px',
+      date:'2025-03-03',
+      twitter:'https://x.com/Pl4n3/status/1896572826435674343'
+      }
+      
+      ,{descr:'Texture painted with EditXR',
+      link:'/test/webvr/edit.htm?file=file:mushroom',
+      date:'2025-02-02',
+      img:'/blog/hub/mushroom.jpg',
+      }
+      
+      ,{descr:'Cannon car demo',
+      link:'/test/webvr/edit.htm?file=file:cannon0',
+      date:'2024-11-07',
+      img:'/blog/hub/editxr/cannon0.jpg',
+      twitter:'https://x.com/Pl4n3/status/1854587826186469584'
+      }
+      
+      
+      //,{descr:'Test',
+      //styles:[['gridColumn','1 / -1']],}
+      
+      
+      ];
+      
     }
-    
-    ];
-    //...
-  }
-  else if (path=='editxr') /* */ {
-    //---
-    pathDescr='3D game and animation experiments, running optionally with XR. All use <a href="https://threejs.org/">three.js</a>'
-      +', some <a href="https://schteppe.github.io/cannon.js/">cannon.js</a>.';
-    minHeight=undefined;
-    cells=[
-    
-    {descr:'O5tris.<br>'
-    +'<a href="/test/webvr/edit.htm?file=file:action/o5tris&editMode=0&scaleCfgI=1&hudPos=Away">► Away</a> '
-    +'<a href="/test/webvr/edit.htm?file=file:action/o5tris&editMode=0&scaleCfgI=0&hudPos=Away">► Near</a>'
-    ,conet:1
-    ,minHeight:''
-    },
-    
-    
-    {descr:'Action0.<br>'
-    +'<a href="/test/webvr/edit.htm?file=file:action0&editMode=0&scaleCfgI=1&hudPos=Away">► Away</a> '
-    +'<a href="/test/webvr/edit.htm?file=file:action0&editMode=0&scaleCfgI=0&hudPos=Away">► Near</a>'
-    ,conet:1
-    ,minHeight:''
-    },
-    
-    {descr:'Megabonk inspired vertical maze.<br>'
-    +'<a href="/test/webvr/edit.htm?file=file:bricksMegab0&editMode=0&scaleCfg=1&hudPos=Away&pathsMegabonk=1">► Away</a> '
-    +'<a href="/test/webvr/edit.htm?file=file:bricksMegab0&editMode=0&scaleCfgI=0&hudPos=Away&pathsMegabonk=1">► Near</a>',
-    date:'2025-11-12',
-    img:'/blog/hub/megabonkMaze.gif',
-    minHeight:'150px',
-    //link:'/test/webvr/edit.htm?file=file:bricksMegab0&editMode=0&scaleCfg=1&hudPos=Away&pathsMegabonk=1',
-    //minHeight:'',
-    },
-    
-    
-    {descr:'Sculpted landscape with caves.<br>'
-    +'<a href="/test/webvr/edit.htm?file=file:sculptCann&editMode=0&scaleCfg=1&hudPos=Away">► Away</a> '
-    +'<a href="/test/webvr/edit.htm?file=file:sculptCann&editMode=0&scaleCfgI=0&hudPos=Away">► Near</a>',
-    img:'/blog/hub/editxr/sculptCann.jpg',
-    minHeight:'150px',
-    date:'2025-05-03',
-    //link:'/test/webvr/edit.htm?file=file:sculptCann&editMode=0&scaleCfg=1&hudPos=Away',
-    //minHeight:'',
-    },
-    
-    {descr:'Wave animation, inspired by <a href="https://x.com/flockaroo/status/1894088185019318565">this</a>.',
-    link:'/test/webvr/edit.htm?file=file:wave',
-    img:'/blog/hub/editxr/waves.jpg',
-    minHeight:'150px',
-    date:'2025-03-03',
-    twitter:'https://x.com/Pl4n3/status/1896572826435674343'
-    }
-    
-    ,{descr:'Texture painted with EditXR',
-    link:'/test/webvr/edit.htm?file=file:mushroom',
-    date:'2025-02-02',
-    img:'/blog/hub/mushroom.jpg',
-    }
-    
-    ,{descr:'Cannon car demo',
-    link:'/test/webvr/edit.htm?file=file:cannon0',
-    date:'2024-11-07',
-    img:'/blog/hub/editxr/cannon0.jpg',
-    twitter:'https://x.com/Pl4n3/status/1854587826186469584'
-    }
-    
-    
-    //,{descr:'Test',
-    //styles:[['gridColumn','1 / -1']],}
-    
-    
-    ];
-    
-  }
-  else if (path=='turnbased') /* */ {
-    //---
-    pathDescr='Turnbased game tests.';
-    minHeight=undefined;
-    cells=[
-    
-    (function() {
-      let w=10;//20
-      return {descr:'Arkpark test: levelGrid',minHeight:'10px',//conet:1,
+    else if (path=='turnbased') /* */ {
+      //---
+      pathDescr='Turnbased game tests.';
+      minHeight=undefined;
+      cells=[
+      
+      (function() {
+        let w=10;//20
+        return {descr:'Arkpark test: levelGrid',minHeight:'10px',//conet:1,
+        img:'/blog/hub/turnbased/arkparkHealers.jpg',
+        date:'2026-06-05',minHeight:'150px',
+        link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+        
+        {seed:110,levelGrid:'3melees'}
+        
+        )),
+        };
+      }
+      )(),
+      
+      
+      {descr:'Explore hilly landscape with viewlines.',minHeight:'150px',
+      link:'/three/deep/flight.htm?level=fogOfWar&withHills=1',
+      linkAdd:[{text:'XR',link:'/test/webvr/edit.htm?file=file:flight&flightLevel=fogOfWar&withHills=1'}],
+      img:'/blog/hub/turnbased/fogOfWarWithHills.jpg',
+      },
+      
+      {descr:'Fight 2 flying bees. Turnbased game test.',minHeight:'150px',
+      link:'/three/deep/flight.htm?level=bees',
+      linkAdd:[{text:'XR',link:'/test/webvr/edit.htm?file=file:flight&flightLevel=bees'}],
+      img:'/blog/hub/turnbased/bees.jpg',
+      date:'2023-05-20',
+      twitter:'https://x.com/Pl4n3/status/1671209060488687621',
+      },
+      
+      /*
+      (function() {
+        let w=10;//20
+        return {descr:'Arkpark test: levelGrid',minHeight:'10px',conet:1,
+        link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+        
+        {onestep:1
+        ,"fog":1
+        ,approachOnTurn:-1,mobCount:w*w/30
+        ,medikits:0
+        ,seed:110 
+        //,medicCount:1
+        //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
+        ,meleeCount:3//,spawnMobOnTurn:1
+        ,gw:w,gh:w
+        ,randomBlocks:Math.floor(0.5+w*w*0.4)
+        ,levelGrid:{}
+        
+        }
+        
+        )),
+        };
+      }
+      )(),
+      */
+      
+      (function() {
+        let w=10;//20
+        return {descr:'Arkpark test: 1 heal + 2 melee',minHeight:'10px',conet:1,
+        link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+        
+        {onestep:1
+        ,"fog":1
+        ,approachOnTurn:-1,mobCount:w*w/30,medikits:0
+        ,seed:110 
+        ,medicCount:1
+        //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
+        ,meleeCount:2,spawnMobOnTurn:1
+        ,gw:w,gh:w
+        ,randomBlocks:Math.floor(0.5+w*w*0.4)
+        
+        }
+        
+        )),
+        };
+      }
+      )(),
+      
+      (function() {
+        let w=10;//20
+        return {descr:'Arkpark test: 2 heal + 3 melee',minHeight:'10px',conet:1,
+        link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+        
+        {onestep:1
+        ,"fog":1
+        ,approachOnTurn:-1,mobCount:w*w/20,medikits:0
+        ,seed:120 // all maps are centered
+        ,medicCount:2
+        //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
+        ,meleeCount:3,spawnMobOnTurn:1
+        ,gw:w,gh:w
+        ,randomBlocks:Math.floor(0.5+w*w*0.4)
+        
+        }
+        
+        )),
+        };
+      }
+      )(),
+      
+      (function() {
+        let w=10;//20
+        return {descr:'Arkpark test: big mobs',minHeight:'10px',conet:1,
+        link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+        
+        {onestep:1
+        ,"fog":0
+        ,approachOnTurn:-1,mobCount:1,medikits:0
+        ,mobCounts:[{w:2,ap:2,hp:10,c:Math.floor(0.5+w*w/30)}]
+        ,seed:120 
+        ,medicCount:1
+        //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
+        ,meleeCount:2,spawnMobOnTurn:0
+        ,gw:w,gh:w
+        ,randomBlocks:Math.floor(0.5+w*w*0.1)
+        
+        }
+        
+        )),
+        };
+      }
+      )(),
+      
+      (function() {
+        let w=10;//20
+        return {descr:'Arkpark test: heal mobs',minHeight:'10px',conet:1,
+        link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+        
+        {onestep:1
+        ,"fog":0
+        ,approachOnTurn:-1,mobCount:1,medikits:0
+        ,mobCounts:[
+          {c:Math.floor(0.5+w*w/20)},
+          {c:Math.floor(0.5+w*w/40),heal:1,descr:'MEDIC',ap:3}
+        ]
+        ,seed:120 
+        ,medicCount:1
+        //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
+        ,meleeCount:2,spawnMobOnTurn:0
+        ,gw:w,gh:w
+        ,randomBlocks:Math.floor(0.5+w*w*0.1)
+        
+        }
+        
+        )),
+        };
+      }
+      )(),
+      
+      
+      {descr:'Arkpark, turnbased 2D gametest, 2 healers + 2 melee\'s.',minHeight:'150px',
+      link:'/anim/arkpark/arkpark.htm?fn=/anim/arkpark/maps/arkparkHealersSimple.json',
       img:'/blog/hub/turnbased/arkparkHealers.jpg',
-      date:'2026-06-05',minHeight:'150px',
-      link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
-      
-      {seed:110,levelGrid:'3melees'}
-      
-      )),
-      };
-    }
-    )(),
-    
-    
-    {descr:'Explore hilly landscape with viewlines.',minHeight:'150px',
-    link:'/three/deep/flight.htm?level=fogOfWar&withHills=1',
-    linkAdd:[{text:'XR',link:'/test/webvr/edit.htm?file=file:flight&flightLevel=fogOfWar&withHills=1'}],
-    img:'/blog/hub/turnbased/fogOfWarWithHills.jpg',
-    },
-    
-    {descr:'Fight 2 flying bees. Turnbased game test.',minHeight:'150px',
-    link:'/three/deep/flight.htm?level=bees',
-    linkAdd:[{text:'XR',link:'/test/webvr/edit.htm?file=file:flight&flightLevel=bees'}],
-    img:'/blog/hub/turnbased/bees.jpg',
-    date:'2023-05-20',
-    twitter:'https://x.com/Pl4n3/status/1671209060488687621',
-    },
-    
-    /*
-    (function() {
-      let w=10;//20
-      return {descr:'Arkpark test: levelGrid',minHeight:'10px',conet:1,
-      link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
-      
-      {onestep:1
-      ,"fog":1
-      ,approachOnTurn:-1,mobCount:w*w/30
-      ,medikits:0
-      ,seed:110 
-      //,medicCount:1
-      //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
-      ,meleeCount:3//,spawnMobOnTurn:1
-      ,gw:w,gh:w
-      ,randomBlocks:Math.floor(0.5+w*w*0.4)
-      ,levelGrid:{}
-      
+      date:'since 2018',conet:1,
       }
       
-      )),
-      };
+      
+      ];
+      //...
     }
-    )(),
-    */
+    else if (path=='voxed') /* */ {
+      //---
+      pathDescr='Voxel editor and experiments based on it.';
+      cells=[
+      
+      {descr:'Voxel Cave Strategy Trace Test',
+      link:'/blog/hub/voxed/caveStrategyTrace.gif',
+      linkText:'View',
+      //date:'2026-10-01',
+      img:'/blog/hub/voxed/caveStrategyTrace.gif',
+      //twoRows:1,
+      bgSize:'380px',
+      //imgPos:'bottom center'
+      },
+      
+      
+      {descr:'Voxeleditor XR',
+      link:'/three/anim/voxed/voxXr.htm?fn=/blog/2024/hsRumble.voxed.json',
+      date:'2025-12-15',
+      img:'/blog/hub/voxxr0.png',
+      },
+      
+      {descr:'Gamedemo with instancedMesh map based on voxels (<a href="https://x.com/Pl4n3/status/1575891147645681664/photo/1">here</a> with seasonal textures)',
+      link:'/three/anim.htm?sn=anim/voxed.js&fn=/three/anim/voxed/deep8voxbShadows.json&noOrtho',
+      date:'2022-10-09',
+      img:'/blog/hub/voxed/instancedMesh.jpg',
+      twitter:'https://x.com/Pl4n3/status/1579070478555447296',
+      },
+      
+      {descr:'Landscape from via segments of a mesh.',
+      date:'2022-03-24',
+      img:'/blog/hub/voxed/landscape.jpg',
+      twitter:'https://x.com/Pl4n3/status/1506924951441391617',
+      },
+      
+      
+      {descr:'Snake4D game with 4 3d projections.',
+      link:'/three/anim.htm?sn=anim/voxed.js&fn=/three/anim/voxed/snake4d.json',
+      date:'2022-02-08',
+      img:'/blog/hub/voxed/snake4d.jpg',
+      twitter:'https://x.com/Pl4n3/status/1491045066911399939',
+      },
+      
+      
+      ];
+      //...
+    }
     
-    (function() {
-      let w=10;//20
-      return {descr:'Arkpark test: 1 heal + 2 melee',minHeight:'10px',conet:1,
-      link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+    else if (path=='music') /* */ {
+      //---
+      pathDescr='Music visualization, playback and Midi recording.';
+      cells=[
       
-      {onestep:1
-      ,"fog":1
-      ,approachOnTurn:-1,mobCount:w*w/30,medikits:0
-      ,seed:110 
-      ,medicCount:1
-      //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
-      ,meleeCount:2,spawnMobOnTurn:1
-      ,gw:w,gh:w
-      ,randomBlocks:Math.floor(0.5+w*w*0.4)
+      {descr:'Piano editor.'
+      +' <a href="/anim/arrows/canv.htm?fn=/anim/arrows/canvNotes/pianoTab002.json">Example1</a>'
+      +' <a href="/anim/arrows/canv.htm?fn=/anim/arrows/canvNotes/pianoTab003.json">Example2</a>'
+      //link:'/sound/mid/TestMidi.htm',
+      ,date:'2026-06-20',
+      img:'/blog/hub/music/pianoTab.jpg',
+      },
       
+      
+      
+      {descr:'Midi Recorder.',
+      //needs script from https://github.com/cifkao/html-midi-player put above
+      //+'<midi-player src="/blog/hub/walzer.mid" sound-font></midi-player>'
+      link:'/sound/mid/TestMidi.htm',
+      date:'2024',
+      img:'/blog/hub/testmidi.png',
+      imgPos:'top center',
       }
       
-      )),
-      };
+      
+      ];
+      //...
     }
-    )(),
     
-    (function() {
-      let w=10;//20
-      return {descr:'Arkpark test: 2 heal + 3 melee',minHeight:'10px',conet:1,
-      link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+    else if (path=='bricks') /* */ {
+      //---
+      pathDescr='Brick editor, optional XR.';
+      cells=[
       
-      {onestep:1
-      ,"fog":1
-      ,approachOnTurn:-1,mobCount:w*w/20,medikits:0
-      ,seed:120 // all maps are centered
-      ,medicCount:2
-      //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
-      ,meleeCount:3,spawnMobOnTurn:1
-      ,gw:w,gh:w
-      ,randomBlocks:Math.floor(0.5+w*w*0.4)
-      
+      {descr:'Brick editor (<a href="/anim/bricks/bricks.htm?fn=/three/lego/towerDarkBright2025.json">gpu-version</a>).',
+      link:'/three/bricks.htm?fn=/three/lego/towerDarkBright2025.json',
+      img:'/blog/hub/bricks.jpg',
+      date:'2023',
       }
       
-      )),
-      };
-    }
-    )(),
-    
-    (function() {
-      let w=10;//20
-      return {descr:'Arkpark test: big mobs',minHeight:'10px',conet:1,
-      link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
-      
-      {onestep:1
-      ,"fog":0
-      ,approachOnTurn:-1,mobCount:1,medikits:0
-      ,mobCounts:[{w:2,ap:2,hp:10,c:Math.floor(0.5+w*w/30)}]
-      ,seed:120 
-      ,medicCount:1
-      //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
-      ,meleeCount:2,spawnMobOnTurn:0
-      ,gw:w,gh:w
-      ,randomBlocks:Math.floor(0.5+w*w*0.1)
-      
+      ,{descr:'House with cave (<a href="/anim/bricks/bricks.htm?fn=/three/lego/2026/house1.json">gpu-version</a>).',
+      link:'/three/bricks.htm?fn=/three/lego/2026/house1.json',
+      img:'/blog/hub/bricks/house1.png',
+      date:'2026-09-30',
       }
       
-      )),
-      };
+      ];
+      //...
     }
-    )(),
     
-    (function() {
-      let w=10;//20
-      return {descr:'Arkpark test: heal mobs',minHeight:'10px',conet:1,
-      link:'/anim/arkpark/arkpark.htm?file='+encodeURIComponent(JSON.stringify(
+    else if (path=='photos') /* */ {
+      //---
+      pathDescr='Photos.';
+      cells=[
       
-      {onestep:1
-      ,"fog":0
-      ,approachOnTurn:-1,mobCount:1,medikits:0
-      ,mobCounts:[
-        {c:Math.floor(0.5+w*w/20)},
-        {c:Math.floor(0.5+w*w/40),heal:1,descr:'MEDIC',ap:3}
-      ]
-      ,seed:120 
-      ,medicCount:1
-      //,"medicImgSrc":"/canvas/cutout/tiles/samTorch.json","//old":"medicCount 2,meleeCount 3"
-      ,meleeCount:2,spawnMobOnTurn:0
-      ,gw:w,gh:w
-      ,randomBlocks:Math.floor(0.5+w*w*0.1)
+      {descr:'<span style="font-size:0.7em;"><a href="/blog/hub/fotos/2026herbst0.jpg" style="text-decoration:none;"><b>Autumn</b> 2026-11-16</a></span>',// spaeter mit link /photos
+      img:'/blog/hub/fotos/2026herbst0.jpg',
+      bgSize:'400px',
+      //imgPos:'bottom center'
+      },
       
+      
+      {descr:'<span style="font-size:0.7em;"><a href="/blog/hub/fotos/2026grass.jpg" style="text-decoration:none;"><b>Grass</b> 2026-10-03</a></span>',// spaeter mit link /photos
+      //img:'/blog/hub/fotos/herbst2026.jpg',
+      img:'/blog/hub/fotos/2026grass.jpg',
+      //date:'2026-09-30',
+      //twoRows:1,
+      bgSize:'600px'
+      },
+      
+      
+      {descr:'<span style="font-size:0.7em;"><a href="/blog/hub/fotos/herbst2026.jpg" style="text-decoration:none;"><b>Parthenocissus</b> 2026-09-30</a></span>',// spaeter mit link /photos
+      img:'/blog/hub/fotos/herbst2026.jpg',
+      //date:'2026-09-30',
+      //twoRows:1,
+      bgSize:'600px'
+      },
+      
+      {descr:'<span style="font-size:0.7em;"><a href="/blog/hub/fotos/2026cebu.jpg" style="text-decoration:none;"><b>Cebu</b> 2026-07-20</a></span>',// spaeter mit link /photos
+      img:'/blog/hub/fotos/2026cebu.jpg',
+      bgSize:'500px'
       }
       
-      )),
-      };
-    }
-    )(),
-    
-    
-    {descr:'Arkpark, turnbased 2D gametest, 2 healers + 2 melee\'s.',minHeight:'150px',
-    link:'/anim/arkpark/arkpark.htm?fn=/anim/arkpark/maps/arkparkHealersSimple.json',
-    img:'/blog/hub/turnbased/arkparkHealers.jpg',
-    date:'since 2018',conet:1,
+      
+      ];
+      
+      //...
     }
     
+    else if (path=='recent') /* */ {
+      //----
+      
+      cells=[
+      
+      {descr:'<span style="font-size:0.7em;"><a href="/blog/hub/fotos/2026herbst0.jpg" style="text-decoration:none;"><b>Autumn</b> 2026-11-16</a></span>',// spaeter mit link /photos
+      img:'/blog/hub/fotos/2026herbst0.jpg',
+      bgSize:'570px',
+      twoRows:1,
+      //imgPos:'bottom center'
+      },
+      
+      
+      {descr:'History SVG graph via mermaid.js: Henry the Lion, Adolf II & Niklot.',
+      link:'/blog/2026/heinrichAdolfNiklot.svg',
+      linkText:'View',
+      date:'2026-11-25',
+      img:'/blog/2026/heinrichAdolfNiklot.svg',
+      twoRows:1,
+      bgSize:'2500px'
+      //,imgPos:'top center'
+      },
+      
+      {descr:'History SVG graph via mermaid.js: Steinwallen Slawen Prolog',
+      link:'/blog/2026/mermaidSlawen.svg',
+      linkText:'View',
+      date:'2026-11-19',
+      img:'/blog/2026/mermaidSlawen.svg',
+      twoRows:1,
+      bgSize:'1000px',
+      imgPos:'bottom center'
+      },
+      
+      {descr:'Voxel Cave Strategy Trace Test',
+      link:'/blog/hub/voxed/caveStrategyTrace.gif',
+      linkText:'View',
+      //date:'2026-10-01',
+      img:'/blog/hub/voxed/caveStrategyTrace.gif',
+      //twoRows:1,
+      bgSize:'380px',
+      //imgPos:'bottom center'
+      }
+      
+      /*
+      ,{descr:'Test: Added a spider running through the forest of the threejs r185 fog example.',
+      link:'/three/r185/examples/webgpu_custom_fog_pl.html',
+      date:'2026-07-15',
+      img:'/blog/hub/spiderforest.jpg',
+      threads:'https://www.threads.com/@pl4n3d/post/Daz_DpWEsxW',
+      twoRows:1,bgSize:'460px'
+      }
+      */
+      
+      ];
+      
+      //...
+    }
     
-    ];
-    //...
-  }
-  else if (path=='voxed') /* */ {
-    //---
-    pathDescr='Voxel editor and experiments based on it.';
-    cells=[
-    
-    {descr:'Voxeleditor XR',
-    link:'/three/anim/voxed/voxXr.htm?fn=/blog/2024/hsRumble.voxed.json',
-    date:'2025-12-15',
-    img:'/blog/hub/voxxr0.png',
-    },
-    
-    {descr:'Gamedemo with instancedMesh map based on voxels (<a href="https://x.com/Pl4n3/status/1575891147645681664/photo/1">here</a> with seasonal textures)',
-    link:'/three/anim.htm?sn=anim/voxed.js&fn=/three/anim/voxed/deep8voxbShadows.json&noOrtho',
-    date:'2022-10-09',
-    img:'/blog/hub/voxed/instancedMesh.jpg',
-    twitter:'https://x.com/Pl4n3/status/1579070478555447296',
-    },
-    
-    {descr:'Landscape from via segments of a mesh.',
-    date:'2022-03-24',
-    img:'/blog/hub/voxed/landscape.jpg',
-    twitter:'https://x.com/Pl4n3/status/1506924951441391617',
-    },
-    
-    
-    {descr:'Snake4D game with 4 3d projections.',
-    link:'/three/anim.htm?sn=anim/voxed.js&fn=/three/anim/voxed/snake4d.json',
-    date:'2022-02-08',
-    img:'/blog/hub/voxed/snake4d.jpg',
-    twitter:'https://x.com/Pl4n3/status/1491045066911399939',
-    },
-    
-    
-    ];
-    //...
-  }
-  
-  else if (path=='music') /* */ {
-    //---
-    pathDescr='Music visualization, playback and Midi recording.';
-    cells=[
-    
-    {descr:'Piano editor.'
-    +' <a href="/anim/arrows/canv.htm?fn=/anim/arrows/canvNotes/pianoTab002.json">Example1</a>'
-    +' <a href="/anim/arrows/canv.htm?fn=/anim/arrows/canvNotes/pianoTab003.json">Example2</a>'
-    //link:'/sound/mid/TestMidi.htm',
-    ,date:'2026-06-20',
-    img:'/blog/hub/music/pianoTab.jpg',
-    },
-    
-    
-    
-    {descr:'Midi Recorder.',
-    //needs script from https://github.com/cifkao/html-midi-player put above
-    //+'<midi-player src="/blog/hub/walzer.mid" sound-font></midi-player>'
-    link:'/sound/mid/TestMidi.htm',
-    date:'2024',
-    img:'/blog/hub/testmidi.png',
-    imgPos:'top center',
+    else /* */ {
+      
+      cells=0?[]:[
+      
+      {descr:'Test: Added a spider running through the forest of the threejs r185 fog example.',
+      link:'/three/r185/examples/webgpu_custom_fog_pl.html',
+      date:'2026-07-15',
+      img:'/blog/hub/spiderforest.jpg',
+      threads:'https://www.threads.com/@pl4n3d/post/Daz_DpWEsxW',
+      },
+      
+      ];
+      
+      cells=cells.concat([
+      
+      {descr:'<a href="/index.html?path=photos" style="font-size:0.7em;">/photos</a>',// spaeter mit link /photos
+      //img:'/blog/hub/fotos/herbst2026.jpg',
+      //img:'/blog/hub/fotos/2026grass.jpg',
+      img:'/blog/hub/fotos/2026cebu.jpg',
+      //date:'2026-09-30',
+      twoRows:1,bgSize:'900px'
+      },
+      
+      
+      {descr:'Webgazer.js cam tracking and animation. Test Hearthstone stream with the avatar: <a href="https://www.youtube.com/watch?v=HFLdFzOJY5A">Link</a>.',
+      link:'/test/cam/webgazer/www/collisionPl.html',
+      date:'2026-01-27',
+      img:'/blog/hub/webgazer.png',
+      mastodon:'https://mastodon.social/@Pl4n3/116036446676577608',
+      twitter:'https://x.com/Pl4n3/status/2020567412358217772',
+      },
+      
+      
+      {descr:'Voxeleditor XR',
+      link:'/three/anim/voxed/voxXr.htm?fn=/blog/2024/hsRumble.voxed.json',
+      date:'2025-12-15',
+      img:'/blog/hub/voxxr0.png',
+      twoRows:1,//styles:[['gridRow','auto / span 2']],
+      },
+      
+      {descr:'Generate a maze randomly, parametrized by width and seed. Walk through it via flatscreen or XR. (<a href="/index.html?path=editxr">editxr</a>)',
+      link:'/test/webvr/edit.htm?file=file:bricksMegab0&amp;editMode=0&amp;scaleCfg=1&amp;hudPos=Away&pathsMegabonk=1',
+      date:'2025-11-12',
+      img:'/blog/hub/megabonkMaze.gif',
+      },
+      
+      
+      {
+      descr://'<video autoplay muted loop style="position:absolute;width:300px;overflow:hidden;z-index:0;"><source src="/blog/hub/cannCastle.mp4"></video>'
+      'A <b>cannonjs</b> xr test, now using <b>threejs</b> 180 instead of 160 to have <i>scene.backgroundRotation</i> for xr.',
+      link:'/test/webvr/edit.htm?file=file:cannCastle&amp;editMode=0&amp;scaleCfg=1&amp;hudPos=Away',
+      date:'2025-10-26',
+      img:'/blog/hub/cannCastle.webp',
+      twitter:'https://x.com/Pl4n3/status/1982456021835489439',
+      mastodon:'https://mastodon.social/@Pl4n3/115440987090419339',
+      bluesky:'https://bsky.app/profile/pl4n3.bsky.social/post/3m445m6bbzs2w',
+      threads:'https://www.threads.com/@pl4n3d/post/DQRtT6wDdFc'
+      },
+      
+      
+      {text://'<span style="'
+      //+'backdrop-filter: blur(10px);'
+      //+'background-color:rgba(200,200,200,0.85);'
+      //+'">'
+      '<span style="font-size:1.1em;background-color:'+bgt+';">Smol app for the phone to <b>rate playlist</b> songs.<br>'//'<br><br>'
+      +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/forms/rate/table0.htm">► Start&nbsp;</a></span>'
+      +'<span style="font-size:1em;background-color:'+bgt+';"><br>'
+      +'<a href="https://mastodon.social/@Pl4n3/115392094384475370">Mastodon</a>'
+      +', <a href="https://bsky.app/profile/pl4n3.bsky.social/post/3m3ggy7fvg22n">Bluesky</a>'
+      +', <a href="https://x.com/Pl4n3/status/1979327902576709981">Twitter</a>'
+      +'<br>2025-10-18</span>'
+      //+'</span>'
+      ,img:'/blog/hub/playlist.gif'
+      }
+      
+      ,{text:
+      '<span style="font-size:1.1em;background-color:'+bgt+';">Trying to <b>visualize history</b> again. Timeframe is 1143-1160: wendish crusade and danish civil war.'
+      +'<br></span><span style="font-size:1.5em;background-color:'+bgt+';">'
+      +'<a href="/anim/arrows/canv.htm?fn=/anim/arrows/2026/shapesNiklotSpeech.json">► Start&nbsp;</a></span>'
+      +'<span style="font-size:1em;background-color:'+bgt+';"><br>'
+      +'<a href="https://mastodon.social/@Pl4n3/115321436155932504">Mastodon</a>'
+      +', <a href="https://bsky.app/profile/pl4n3.bsky.social/post/3m2h2efcpds2m">Bluesky</a>'
+      +', <a href="https://www.threads.com/@pl4n3d/post/DPbUbqUjIFh">Threads</a>'
+      +', <a href="https://x.com/Pl4n3/status/1974805480967917911">Twitter</a>'
+      +'<br>2025-10-05</span>',
+      img:'/blog/hub/shapesNiklot.gif'}
+      
+      ,{text:
+      '<span style="font-size:1.1em;background-color:'+bgt+';">Drew a landscape diorama with <b>threejs</b> Marching Cubes and <b>Quest3</b>.<br>'
+      +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/test/webvr/edit.htm?file=file:sculptScapeEmbed">► Start&nbsp;</a></span>'
+      +'<span style="font-size:1em;background-color:rgba(200,200,200,0.85);"><br>'
+      +'<a href="https://mastodon.social/@Pl4n3/114443800486188427">Mastodon</a>'
+      +', <a href="https://bsky.app/profile/pl4n3.bsky.social/post/3lobceuww4c27">Bluesky</a>'
+      +', <a href="https://www.threads.com/@pl4n3d/post/DJMN_uSNzO9">Threads</a>, '
+      +'<a href="https://x.com/Pl4n3/status/1918636869031506112">Twitter</a>'
+      +'<br>2025-05-03</span>',
+      img:'/blog/hub/sculptLandscapeEmbed.gif'}
+      
+      ,{descr:'XR 3d edit, texture paint',
+      link:'/test/webvr/edit.htm?file=file:mushroom',
+      date:'2025-02-02',
+      img:'/blog/hub/mushroom.jpg',
+      }
+      
+      ,{descr:'Midi Recorder.',
+      //needs script from https://github.com/cifkao/html-midi-player put above
+      //+'<midi-player src="/blog/hub/walzer.mid" sound-font></midi-player>'
+      link:'/sound/mid/TestMidi.htm',
+      date:'2024',
+      img:'/blog/hub/testmidi.png',
+      imgPos:'top center',
+      }
+      
+      ,{descr:'Turnbased game test.',
+      link:'/three/deep/flight.htm?level=bees',
+      img:'/blog/hub/turnbased/bees.jpg',
+      date:'2023-05-20',
+      twitter:'https://x.com/Pl4n3/status/1671209060488687621',
+      }
+      
+      ,{descr:'Brick editor (<a href="/anim/bricks/bricks.htm?fn=/three/lego/towerDarkBright2025.json">gpu-version</a>, <a href="/index.html?path=bricks">/bricks</a>).',
+      link:'/three/bricks.htm?fn=/three/lego/towerDarkBright2025.json',
+      img:'/blog/hub/bricks.jpg',
+      date:'2023',
+      }
+      
+      ,{descr:'<a href="/index.html?path=blockbuild">Blockbuild</a>: build scenes of blocks and walk through them, isometric or 3rd-person view.',
+      link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/gameFreeWalkShoot0.json&isoview=0&px=1014&py=390&pz=-611&ay=2.3',
+      img:'/anim/blockBuild/thirdPerson.jpg',
+      date:'2023',
+      bgt:'rgba(230,230,230,0.6)',
+      twoRows:1,//styles:[['gridRow','auto / span 2']],
+      }
+      
+      ,{descr:'Bullet.js physics animation.',
+      link:'/three/anim.htm?sn=/three/anim/bullet/gravitySteering.js&sn0=/bulletjs/bullet.js',
+      img:'/blog/hub/bullet0.png',
+      date:'2023',
+      twitter:'https://x.com/Pl4n3/status/1715017967321178149',
+      }
+      
+      ,{descr:'Started to write a (visualizing) interpreter for the graph programming project. This is a loop from 1 to 9.',
+      link:'/three/anim.htm?sn=anim/gree0.js',
+      date:'2020',
+      img:'/blog/hub/gree.webp',
+      twitter:'https://x.com/Pl4n3/status/1242239727560019972'
+      }
+      
+      ,{text:
+      '<span style="font-size:1.1em;background-color:'+bgt+';">2D game test using three.js. Goal: similar playability for phone, desktop and VR.<br>'
+      +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/three/anim.htm?sn=anim/zweide.js&sn0=anim/zweide/test0.js">► Start&nbsp;</a></span>'
+      +'<span style="font-size:1em;background-color:rgba(200,200,200,0.85);"><br>2018</span>'
+      ,img:'/blog/img/zweide0.png'}
+      
+      ,{text:
+      '<span style="font-size:1.1em;background-color:'+bgt+';"><b>Strawman</b> 2D game test using canvas and simple physics. Characters are rigged from plain pictures.<br>'
+      +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/canvas/bod2/jnr.htm">► Start&nbsp;</a></span>'
+      +'<span style="font-size:1em;background-color:rgba(200,200,200,0.85);"><br>2017</span>'
+      ,img:'/blog/img/strawman.png'}
+      
+      ,{text:
+      '<span style="font-size:1.1em;background-color:'+bgt+';"><b>Web Paint</b> Paint app for phone & desktop. Featuring transparency, scripting, multi-page images, gif export.<br>'
+      +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/canvas/paint.htm">► Start&nbsp;</a></span>'
+      +'<span style="font-size:1em;background-color:rgba(200,200,200,0.85);"><br>2015</span>'
+      ,img:'/blog/img/paint1.png'}
+      
+      
+      ]);
     }
     
     
-    ];
-    //...
-  }
-  
-  else if (path=='bricks') /* */ {
-    //---
-    pathDescr='Brick editor, optional XR.';
-    cells=[
+    let h={
+    //startText:'Pl4n3<br>Projects',
+    min:'300px',
+    wordBreak:'normal',
+    skipStart:1,
+    gap:'4px',
+    //boxShadow:'2px 2px 2px #555555',
+    //minHeight:'150px',
+    files:ps.nohead?[]:[
     
-    {descr:'Brick editor (<a href="/anim/bricks/bricks.htm?fn=/three/lego/towerDarkBright2025.json">gpu-version</a>).',
-    link:'/three/bricks.htm?fn=/three/lego/towerDarkBright2025.json',
-    img:'/blog/hub/bricks.jpg',
-    date:'2023',
-    }
+    {text:
+      ((path=='recent')?
+      
+      '<span style="font-size:2.3em;">'
+      +'<img src="/blog/img/180611.png" width=45 style="vertical-align:text-top;"/>'
+      +' Pl4n3 things'
+      +'<br>'
+      +'</span>'
     
-    ,{descr:'House with cave (<a href="/anim/bricks/bricks.htm?fn=/three/lego/2026/house1.json">gpu-version</a>).',
-    link:'/three/bricks.htm?fn=/three/lego/2026/house1.json',
-    img:'/blog/hub/bricks/house1.png',
-    date:'2026-09-30',
-    }
+    //+'<div style="font-size:1.5em;padding-left:10px;padding-top:6px;">Recent &#x21e8;</div>'
     
-    ];
-    //...
-  }
-  
-  else if (path=='photos') /* */ {
-    //---
-    pathDescr='Photos.';
-    cells=[
+    +'<div style="font-size:0.9em;">'
+    +'<ul style="padding-left:20px;">'
+    +'<li>'
     
-    {descr:'<span style="font-size:0.7em;"><a href="/blog/hub/fotos/2026grass.jpg" style="text-decoration:none;"><b>Grass</b> 2026-10-03</a></span>',// spaeter mit link /photos
-    //img:'/blog/hub/fotos/herbst2026.jpg',
-    img:'/blog/hub/fotos/2026grass.jpg',
-    //date:'2026-09-30',
-    //twoRows:1,
-    bgSize:'600px'
-    },
+      +'<span style="font-size:1.66em;">Recent &#x21d8;</span>'//1.5em 21e8
     
-    
-    {descr:'<span style="font-size:0.7em;"><a href="/blog/hub/fotos/herbst2026.jpg" style="text-decoration:none;"><b>Parthenocissus</b> 2026-09-30</a></span>',// spaeter mit link /photos
-    img:'/blog/hub/fotos/herbst2026.jpg',
-    //date:'2026-09-30',
-    //twoRows:1,
-    bgSize:'600px'
-    }
-    
-    
-    ];
-    
-    //...
-  }
-  
-  else /* */ {
-    
-    cells=[
-    
-    {descr:'Test: Added a spider running through the forest of the threejs r185 fog example.',
-    link:'/three/r185/examples/webgpu_custom_fog_pl.html',
-    date:'2026-07-15',
-    img:'/blog/hub/spiderforest.jpg',
-    threads:'https://www.threads.com/@pl4n3d/post/Daz_DpWEsxW',
-    },
-    
-    {descr:'<a href="/index.html?path=photos" style="font-size:0.7em;">/photos</a>',// spaeter mit link /photos
-    //img:'/blog/hub/fotos/herbst2026.jpg',
-    img:'/blog/hub/fotos/2026grass.jpg',
-    //date:'2026-09-30',
-    twoRows:1,bgSize:'600px'
-    },
-    
-    
-    {descr:'Webgazer.js cam tracking and animation. Test Hearthstone stream with the avatar: <a href="https://www.youtube.com/watch?v=HFLdFzOJY5A">Link</a>.',
-    link:'/test/cam/webgazer/www/collisionPl.html',
-    date:'2026-01-27',
-    img:'/blog/hub/webgazer.png',
-    mastodon:'https://mastodon.social/@Pl4n3/116036446676577608',
-    twitter:'https://x.com/Pl4n3/status/2020567412358217772',
-    },
-    
-    
-    {descr:'Voxeleditor XR',
-    link:'/three/anim/voxed/voxXr.htm?fn=/blog/2024/hsRumble.voxed.json',
-    date:'2025-12-15',
-    img:'/blog/hub/voxxr0.png',
-    twoRows:1,//styles:[['gridRow','auto / span 2']],
-    },
-    
-    {descr:'Generate a maze randomly, parametrized by width and seed. Walk through it via flatscreen or XR. (<a href="/index.html?path=editxr">editxr</a>)',
-    link:'/test/webvr/edit.htm?file=file:bricksMegab0&amp;editMode=0&amp;scaleCfg=1&amp;hudPos=Away&pathsMegabonk=1',
-    date:'2025-11-12',
-    img:'/blog/hub/megabonkMaze.gif',
-    },
-    
-    
-    {
-    descr://'<video autoplay muted loop style="position:absolute;width:300px;overflow:hidden;z-index:0;"><source src="/blog/hub/cannCastle.mp4"></video>'
-    'A <b>cannonjs</b> xr test, now using <b>threejs</b> 180 instead of 160 to have <i>scene.backgroundRotation</i> for xr.',
-    link:'/test/webvr/edit.htm?file=file:cannCastle&amp;editMode=0&amp;scaleCfg=1&amp;hudPos=Away',
-    date:'2025-10-26',
-    img:'/blog/hub/cannCastle.webp',
-    twitter:'https://x.com/Pl4n3/status/1982456021835489439',
-    mastodon:'https://mastodon.social/@Pl4n3/115440987090419339',
-    bluesky:'https://bsky.app/profile/pl4n3.bsky.social/post/3m445m6bbzs2w',
-    threads:'https://www.threads.com/@pl4n3d/post/DQRtT6wDdFc'
-    },
-    
-    
-    {text://'<span style="'
-    //+'backdrop-filter: blur(10px);'
-    //+'background-color:rgba(200,200,200,0.85);'
-    //+'">'
-    '<span style="font-size:1.1em;background-color:'+bgt+';">Smol app for the phone to <b>rate playlist</b> songs.<br>'//'<br><br>'
-    +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/forms/rate/table0.htm">► Start&nbsp;</a></span>'
-    +'<span style="font-size:1em;background-color:'+bgt+';"><br>'
-    +'<a href="https://mastodon.social/@Pl4n3/115392094384475370">Mastodon</a>'
-    +', <a href="https://bsky.app/profile/pl4n3.bsky.social/post/3m3ggy7fvg22n">Bluesky</a>'
-    +', <a href="https://x.com/Pl4n3/status/1979327902576709981">Twitter</a>'
-    +'<br>2025-10-18</span>'
-    //+'</span>'
-    ,img:'/blog/hub/playlist.gif'
-    }
-    
-    ,{text:
-    '<span style="font-size:1.1em;background-color:'+bgt+';">Trying to <b>visualize history</b> again. Timeframe is 1143-1160: wendish crusade and danish civil war.'
-    +'<br></span><span style="font-size:1.5em;background-color:'+bgt+';">'
-    +'<a href="/anim/arrows/canv.htm?fn=/anim/arrows/2026/shapesNiklotSpeech.json">► Start&nbsp;</a></span>'
-    +'<span style="font-size:1em;background-color:'+bgt+';"><br>'
-    +'<a href="https://mastodon.social/@Pl4n3/115321436155932504">Mastodon</a>'
-    +', <a href="https://bsky.app/profile/pl4n3.bsky.social/post/3m2h2efcpds2m">Bluesky</a>'
-    +', <a href="https://www.threads.com/@pl4n3d/post/DPbUbqUjIFh">Threads</a>'
-    +', <a href="https://x.com/Pl4n3/status/1974805480967917911">Twitter</a>'
-    +'<br>2025-10-05</span>',
-    img:'/blog/hub/shapesNiklot.gif'}
-    
-    ,{text:
-    '<span style="font-size:1.1em;background-color:'+bgt+';">Drew a landscape diorama with <b>threejs</b> Marching Cubes and <b>Quest3</b>.<br>'
-    +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/test/webvr/edit.htm?file=file:sculptScapeEmbed">► Start&nbsp;</a></span>'
-    +'<span style="font-size:1em;background-color:rgba(200,200,200,0.85);"><br>'
-    +'<a href="https://mastodon.social/@Pl4n3/114443800486188427">Mastodon</a>'
-    +', <a href="https://bsky.app/profile/pl4n3.bsky.social/post/3lobceuww4c27">Bluesky</a>'
-    +', <a href="https://www.threads.com/@pl4n3d/post/DJMN_uSNzO9">Threads</a>, '
-    +'<a href="https://x.com/Pl4n3/status/1918636869031506112">Twitter</a>'
-    +'<br>2025-05-03</span>',
-    img:'/blog/hub/sculptLandscapeEmbed.gif'}
-    
-    ,{descr:'XR 3d edit, texture paint',
-    link:'/test/webvr/edit.htm?file=file:mushroom',
-    date:'2025-02-02',
-    img:'/blog/hub/mushroom.jpg',
-    }
-    
-    ,{descr:'Midi Recorder.',
-    //needs script from https://github.com/cifkao/html-midi-player put above
-    //+'<midi-player src="/blog/hub/walzer.mid" sound-font></midi-player>'
-    link:'/sound/mid/TestMidi.htm',
-    date:'2024',
-    img:'/blog/hub/testmidi.png',
-    imgPos:'top center',
-    }
-    
-    ,{descr:'Turnbased game test.',
-    link:'/three/deep/flight.htm?level=bees',
-    img:'/blog/hub/turnbased/bees.jpg',
-    date:'2023-05-20',
-    twitter:'https://x.com/Pl4n3/status/1671209060488687621',
-    }
-    
-    ,{descr:'Brick editor (<a href="/anim/bricks/bricks.htm?fn=/three/lego/towerDarkBright2025.json">gpu-version</a>, <a href="/index.html?path=bricks">/bricks</a>).',
-    link:'/three/bricks.htm?fn=/three/lego/towerDarkBright2025.json',
-    img:'/blog/hub/bricks.jpg',
-    date:'2023',
-    }
-    
-    ,{descr:'<a href="/index.html?path=blockbuild">Blockbuild</a>: build scenes of blocks and walk through them, isometric or 3rd-person view.',
-    link:'/three/deep/blockBuild.htm?fn=/anim/blockBuild/gameFreeWalkShoot0.json&isoview=0&px=1014&py=390&pz=-611&ay=2.3',
-    img:'/anim/blockBuild/thirdPerson.jpg',
-    date:'2023',
-    bgt:'rgba(230,230,230,0.6)',
-    twoRows:1,//styles:[['gridRow','auto / span 2']],
-    }
-    
-    ,{descr:'Bullet.js physics animation.',
-    link:'/three/anim.htm?sn=/three/anim/bullet/gravitySteering.js&sn0=/bulletjs/bullet.js',
-    img:'/blog/hub/bullet0.png',
-    date:'2023',
-    twitter:'https://x.com/Pl4n3/status/1715017967321178149',
-    }
-    
-    ,{descr:'Started to write a (visualizing) interpreter for the graph programming project. This is a loop from 1 to 9.',
-    link:'/three/anim.htm?sn=anim/gree0.js',
-    date:'2020',
-    img:'/blog/hub/gree.webp',
-    twitter:'https://x.com/Pl4n3/status/1242239727560019972'
-    }
-    
-    ,{text:
-    '<span style="font-size:1.1em;background-color:'+bgt+';">2D game test using three.js. Goal: similar playability for phone, desktop and VR.<br>'
-    +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/three/anim.htm?sn=anim/zweide.js&sn0=anim/zweide/test0.js">► Start&nbsp;</a></span>'
-    +'<span style="font-size:1em;background-color:rgba(200,200,200,0.85);"><br>2018</span>'
-    ,img:'/blog/img/zweide0.png'}
-    
-    ,{text:
-    '<span style="font-size:1.1em;background-color:'+bgt+';"><b>Strawman</b> 2D game test using canvas and simple physics. Characters are rigged from plain pictures.<br>'
-    +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/canvas/bod2/jnr.htm">► Start&nbsp;</a></span>'
-    +'<span style="font-size:1em;background-color:rgba(200,200,200,0.85);"><br>2017</span>'
-    ,img:'/blog/img/strawman.png'}
-    
-    ,{text:
-    '<span style="font-size:1.1em;background-color:'+bgt+';"><b>Web Paint</b> Paint app for phone & desktop. Featuring transparency, scripting, multi-page images, gif export.<br>'
-    +'</span><span style="font-size:1.5em;background-color:'+bgt+';"><a href="/canvas/paint.htm">► Start&nbsp;</a></span>'
-    +'<span style="font-size:1em;background-color:rgba(200,200,200,0.85);"><br>2015</span>'
-    ,img:'/blog/img/paint1.png'}
-    
-    
-    ];
-  }
-  
-  
-  let h={
-  //startText:'Pl4n3<br>Projects',
-  min:'300px',
-  wordBreak:'normal',
-  skipStart:1,
-  gap:'4px',
-  //boxShadow:'2px 2px 2px #555555',
-  //minHeight:'150px',
-  files:[
-  
-  {text:
-    path?
-    
-  '<span style="font-size:2.3em;">'
-  +'<img src="/blog/img/180611.png" width=45 style="vertical-align:text-top;"/>'
-  +' Pl4n3 <span style="font-size:0.7em;"><a href="/index.html">..</a>/'+path
-  +'<br></span></span>'
-  +(pathDescr?'<div style="padding:4px;margin-top:6px;">'+pathDescr+'</div>':'')  
-    :
-    '<span style="font-size:2.3em;">'
-  
-    //+'Pl4n3 projects '
-    //+'<img src="/canvas/paint/avatar.png" width=40 style="vertical-align:middle;"/>'
-  
-    +'<img src="/blog/img/180611.png" width=45 style="vertical-align:text-top;"/>'
-    //+'<img src="/blog/img/180611.png" width=50 style="vertical-align:text-top;float:right;"/>'//45
-    +' Pl4n3 projects'
-    //+'<img src="/blog/img/180611.png" width=45 style="vertical-align:text-top;"/>'
-  
-  
-    +'<br></span>'
-    +'<div style="font-size:0.9em;"><ul style="padding-left:20px;">'
-    //+'<img src="/canvas/paint/avatar.png" width=20 style="vertical-align:middle;"/>'
-    +'<li>Subsites:'
-    +' <a href="/index.html?path=blockbuild">BlockBuild</a>'
-    +', <a href="/index.html?path=bricks">Bricks</a>'
-    +', <a href="/index.html?path=editxr">EditXr</a>'
-    +', <a href="/index.html?path=music">Music</a>'
-    +', <a href="/index.html?path=photos">Photos</a>'
-    +', <a href="/index.html?path=turnbased">Turnbased</a>'
-    +', <a href="/index.html?path=voxed">VoxelEdit</a>'
-    //+'<br>'
+    //+'<div style="font-size:0.9em;">'
+    //+'<ul style="padding-left:20px;">'
     +'<li>'
     +'Comments appreciated:<br><a href="https://mastodon.social/@Pl4n3">Mastodon</a>'
     +', <a href="https://bsky.app/profile/pl4n3.bsky.social">Bluesky</a>'
     +', <a href="https://www.threads.com/@pl4n3d">Threads</a>'
     +', <a href="https://twitter.com/Pl4n3">Twitter</a>'
-    +'<li>'
-    +'Import/Export <a href="/util/io/lsUploads.htm">localStorage files</a></ul></div>'
-    ,minHeight:''
-  ,draw:function(el) {
-    //---
-    let st=el.style;
-    //st.fontSize='4em';
-    //st.padding='4px';
-    st.fontSize='1.3em';
-    st.background='#dd8';//'#aaa';//'rgb(221, 221, 68)';
-    //...
-  }
-  }
-  
-  ],
-  cont:cont};
-  
-  let gridMinHeight=0;//pl260516 dont using global grid minheight, because trailer row would then have too much vertical space
-  
-  if ((minHeight!==undefined)&&gridMinHeight) h.minHeight=minHeight;
-  let conetc='#ed0',grad='border-box linear-gradient(0.2turn, rgba(0,0,0,0), rgba(0,0,0,0) 77.5%, '
-     +' #444 78%,'
-     +conetc+' 78.1%, '
-     +conetc+' 80%, #444 80.1%, rgba(0,0,0,0) 80.5%)',online=Conet.checkOnline();
-  
-  
-  //for (let i=0;i<2;i++)
-  let els=[],doFilterAnim=false;
-  for (let c of cells) {
-    if (c.conet&&!online) continue;
-    let text=c.text||'',bgth=c.bgt||bgt;
-    if (c.conet) text+='<span style="background-color:'+conetc+';padding: 0px 4px;border-radius: 4px;margin-right: 4px;">conet</span>';
-  
-    if (c.descr) text+='<span style="font-size:1.1em;background-color:'+bgth+';">'+c.descr+'</span>'; 
-    //idea from https://stackoverflow.com/a/18416038/1059763 add padding to a span through nesting, but doesnt work good with transparent colors
-    //let bgt2='rgba(230,230,230,0.6)';//less alpha then bgt beccause its drawn twice
-    //if (c.descr) text+='<span style="font-size:1.1em;background-color:'+bgt2+';"><span style="position:relative;left:4px;background-color:'+bgt2+';">'+c.descr+'</span></span>';
-  
-    if (c.link) {
-      text+='<br><span style="font-size:1.5em;background-color:'+bgth+';"><a href="'+c.link+'">► Start&nbsp;</a>';
-      if (c.linkAdd) for (let h of c.linkAdd)
-        text+=' <a href="'+(h.link||(c.link+h.add))+'">'+h.text+'</a>';
-      text+='</span>';
+    +'</ul></div>'
+      
+      :(path//&&(path!='recent')
+      )?
+      
+    '<span style="font-size:2.3em;">'
+    +'<img src="/blog/img/180611.png" width=45 style="vertical-align:text-top;"/>'
+    +' Pl4n3 <span style="font-size:0.7em;"><a href="/index.html">..</a>/'+path
+    +'<br></span></span>'
+    +(pathDescr?'<div style="padding:4px;margin-top:6px;">'+pathDescr+'</div>':'')  
+      :
+      (withRecent?
+    
+      //'<div style="font-size:1.5em;padding-left:10px;padding-top:6px;">Older &#x21e8;</div>'
+      '<div style="font-size:0.9em;"><ul style="padding-left:20px;">'
+      +'<li><span style="font-size:1.66em;">Older &#x21d8;</span>'
+      
+      
+      :'<span style="font-size:2.3em;">'
+    
+      //+'Pl4n3 projects '
+      //+'<img src="/canvas/paint/avatar.png" width=40 style="vertical-align:middle;"/>'
+    
+      +'<img src="/blog/img/180611.png" width=45 style="vertical-align:text-top;"/>'
+      //+'<img src="/blog/img/180611.png" width=50 style="vertical-align:text-top;float:right;"/>'//45
+      +' Pl4n3 projects'
+      //+'<img src="/blog/img/180611.png" width=45 style="vertical-align:text-top;"/>'
+    
+    
+      +'<br></span>'
+      +'<div style="font-size:0.9em;"><ul style="padding-left:20px;">'
+      
+      )
+      
+      
+      //+'<div style="font-size:0.9em;"><ul style="padding-left:20px;">'
+      //+'<img src="/canvas/paint/avatar.png" width=20 style="vertical-align:middle;"/>'
+      +'<li>Subsites:'
+      +' <a href="/index.html?path=blockbuild">BlockBuild</a>'
+      +', <a href="/index.html?path=bricks">Bricks</a>'
+      +', <a href="/index.html?path=editxr">EditXr</a>'
+      +', <a href="/index.html?path=music">Music</a>'
+      +', <a href="/index.html?path=photos">Photos</a>'
+      +', <a href="/index.html?path=turnbased">Turnbased</a>'
+      +', <a href="/index.html?path=voxed">VoxelEdit</a>'
+      //+'<br>'
+      +(withRecent?'':
+      '<li>'
+      +'Comments appreciated:<br><a href="https://mastodon.social/@Pl4n3">Mastodon</a>'
+      +', <a href="https://bsky.app/profile/pl4n3.bsky.social">Bluesky</a>'
+      +', <a href="https://www.threads.com/@pl4n3d">Threads</a>'
+      +', <a href="https://twitter.com/Pl4n3">Twitter</a>')
+      +'<li>'
+      +'Import/Export <a href="/util/io/lsUploads.htm">localStorage files</a></ul></div>'
+      )
+      ,minHeight:''
+    ,draw:function(el) {
+      //---
+      let st=el.style;
+      //st.fontSize='4em';
+      //st.padding='4px';
+      //if (path=='recent') 
+      if (withRecent) st.minHeight='150px';
+      st.fontSize='1.3em';
+      st.background='#dd8';//'#aaa';//'rgb(221, 221, 68)';
+      //...
     }
-    let s='';
-    if (c.mastodon) s+=(s.length==0?'<br>':', ')+'<a href="'+c.mastodon+'">Mastodon</a>';
-    if (c.bluesky) s+=(s.length==0?'<br>':', ')+'<a href="'+c.bluesky+'">Bluesky</a>';
-    if (c.threads) s+=(s.length==0?'<br>':', ')+'<a href="'+c.threads+'">Threads</a>';
-    if (c.twitter) s+=(s.length==0?'<br>':', ')+'<a href="'+c.twitter+'">Twitter</a>';
-    if (c.date) s+='<br>'+c.date;
-    if (s.length>0) text+='<span style="font-size:1em;background-color:'+bgth+';">'+s+'</span>';
-    h.files.push({
-      text:text,
-  draw:function(el) {
-    //---
-    let st=el.style;
-    //st.filter='grayscale(1)';
-    st.fontSize='1.1em';
-    //st.padding='4px';
-    //st.wordBreak='normal';
-    
-    //st.background='#bbb no-repeat url("'+c.img+'")';
-    //---260317 now using same color as text backgroundcolor to dont
-    //---  have unnessesary textbeckground if there is no bgimg
-    
-    let sh=(c.img&&c.conet?grad+', ':'')+'rgb(230,230,230)'
-     +(c.img?' no-repeat url("'+c.img+'")':'')
-     +((c.conet&&!c.img)?' '+grad:'')
-     //+(c.img?', no-repeat url("'+c.img+'")':'')
-    
-       ;
-    st.background=sh;
-    
-    
-    st.backgroundSize=c.bgSize||'450px';
-    st.backgroundPosition=c.imgPos||'center center';
-    
-    //st.boxShadow='3px 3x 3px #111111';
-    
-    if (c.twoRows) {
-      c.styles=[['gridRow','auto / span 2']];
-      if (!gridMinHeight) c.minHeight='300px';
     }
     
-    if (c.minHeight!==undefined) st.minHeight=c.minHeight;
-    else if (!gridMinHeight) st.minHeight='150px';
-    //st.minHeight=(c.minHeight!==undefined)?c.minHeight:'150px';
-    //st.lineHeight='1.1';
-    //st.backdropFilter='blur(10px)';
-    //st.gridColumn='span 2';
-    if (c.styles) for (let a of c.styles) st[a[0]]=a[1];
+    ],
+    cont:cont};
     
-    if (doFilterAnim) { st.filter='grayscale(100%)';els.push(el); }
-    //...
-  }
+    let gridMinHeight=0;//pl260516 dont using global grid minheight, because trailer row would then have too much vertical space
+    
+    if ((minHeight!==undefined)&&gridMinHeight) h.minHeight=minHeight;
+    let conetc='#ed0',grad='border-box linear-gradient(0.2turn, rgba(0,0,0,0), rgba(0,0,0,0) 77.5%, '
+       +' #444 78%,'
+       +conetc+' 78.1%, '
+       +conetc+' 80%, #444 80.1%, rgba(0,0,0,0) 80.5%)',online=Conet.checkOnline();
+    
+    
+    //for (let i=0;i<2;i++)
+    let els=[];
+    for (let c of cells) {
+      if (c.conet&&!online) continue;
+      let text=c.text||'',bgth=c.bgt||bgt;
+      if (c.conet) text+='<span style="background-color:'+conetc+';padding: 0px 4px;border-radius: 4px;margin-right: 4px;">conet</span>';
+    
+      if (c.descr) text+='<span style="font-size:1.1em;background-color:'+bgth+';">'+c.descr+'</span>'; 
+      //idea from https://stackoverflow.com/a/18416038/1059763 add padding to a span through nesting, but doesnt work good with transparent colors
+      //let bgt2='rgba(230,230,230,0.6)';//less alpha then bgt beccause its drawn twice
+      //if (c.descr) text+='<span style="font-size:1.1em;background-color:'+bgt2+';"><span style="position:relative;left:4px;background-color:'+bgt2+';">'+c.descr+'</span></span>';
+    
+      if (c.link) {
+        text+='<br><span style="font-size:1.5em;background-color:'+bgth+';"><a href="'+c.link+'">► '+(c.linkText||'Start')+'&nbsp;</a>';
+        if (c.linkAdd) for (let h of c.linkAdd)
+          text+=' <a href="'+(h.link||(c.link+h.add))+'">'+h.text+'</a>';
+        text+='</span>';
+      }
+      let s='';
+      if (c.mastodon) s+=(s.length==0?'<br>':', ')+'<a href="'+c.mastodon+'">Mastodon</a>';
+      if (c.bluesky) s+=(s.length==0?'<br>':', ')+'<a href="'+c.bluesky+'">Bluesky</a>';
+      if (c.threads) s+=(s.length==0?'<br>':', ')+'<a href="'+c.threads+'">Threads</a>';
+      if (c.twitter) s+=(s.length==0?'<br>':', ')+'<a href="'+c.twitter+'">Twitter</a>';
+      if (c.date) s+='<br>'+c.date;
+      if (s.length>0) text+='<span style="font-size:1em;background-color:'+bgth+';">'+s+'</span>';
+      h.files.push({
+        text:text,
+    draw:function(el) {
+      //---
+      let st=el.style;
+      //st.filter='grayscale(1)';
+      st.fontSize='1.1em';
+      //st.padding='4px';
+      //st.wordBreak='normal';
+      
+      //st.background='#bbb no-repeat url("'+c.img+'")';
+      //---260317 now using same color as text backgroundcolor to dont
+      //---  have unnessesary textbeckground if there is no bgimg
+      
+      let sh=(c.img&&c.conet?grad+', ':'')+'rgb(230,230,230)'
+       +(c.img?' no-repeat url("'+c.img+'")':'')
+       +((c.conet&&!c.img)?' '+grad:'')
+       //+(c.img?', no-repeat url("'+c.img+'")':'')
+      
+         ;
+      st.background=sh;
+      
+      
+      st.backgroundSize=c.bgSize||'450px';
+      st.backgroundPosition=c.imgPos||'center center';
+      
+      //st.boxShadow='3px 3x 3px #111111';
+      
+      if (c.twoRows) {
+        c.styles=[['gridRow','auto / span 2']];
+        if (!gridMinHeight) c.minHeight='300px';
+      }
+      
+      if (c.minHeight!==undefined) st.minHeight=c.minHeight;
+      else if (!gridMinHeight) st.minHeight='150px';
+      //st.minHeight=(c.minHeight!==undefined)?c.minHeight:'150px';
+      //st.lineHeight='1.1';
+      //st.backdropFilter='blur(10px)';
+      //st.gridColumn='span 2';
+      if (c.styles) for (let a of c.styles) st[a[0]]=a[1];
+      
+      if (doFilterAnim) { st.filter='grayscale(100%)';els.push(el); }
+      //...
+    }
+      });
+    }
+    
+    if (ps.trailer) {
+    
+    let counter=''
+    ////'<b>Counter</b>'
+    //+'<!-- Webcounter BEGIN CODE-->'
+    //+'<a class="countercontainer" href="https://www.homepage-counter.com/" title="Homepage Counter">'
+    //+'<'
+    //+'script language="Javascript"'
+    //+' src="https://www.homepage-counter.com/counter.php?page=3e0a9c0">'
+    //+'<'+'/script>'
+    //+'</a>'
+    //+'<a href="https://www.homepage-counter.com/" title="Homepage Counter">Counter</a><!-- Webcounter END CODE-->'
+    ;
+    
+    h.files.push({text:'Pl4n3 Hub Version 1.1.2 '+counter,//FOLDORUPDATEVERSION
+    draw:function(el) {
+      //...
+      let st=el.style;
+      st.gridColumn='1 / -1';
+      st.textAlign='right';
+      if (gridMinHeight) st.height='fit-content';
+      st.paddingRight='6px';
+      
+      //let c0=document.createElement('a');
+      //c0.className='countercontainer';
+      //c0.href='https://www.homepage-counter.com/';
+      //c0.title='Homepage Counter';
+      //c0.innerHTML='test';
+      //el.appendChild(c0);
+      //let c1=document.createElement('script');
+      //c1.language='Javascript';
+      //c1.src='https://www.homepage-counter.com/counter.php?page=3e0a9c0';
+      //c0.appendChild(c1);
+      ////el.appendChild(c0);
+      
+      setTimeout(function() {
+        let c=document.getElementById('counter');
+        el.appendChild(c);
+        c.style.display='';
+        //onsole.log(c);
+      }
+      ,100);
+      
+      //---
+    }
     });
+    }
+    
+    Conet.grid(h);
   }
   
-  h.files.push({text:'Pl4n3 Hub Version 1.0.191 ',//FOLDORUPDATEVERSION
-  draw:function(el) {
-    //...
-    let st=el.style;
-    st.gridColumn='1 / -1';
-    st.textAlign='right';
-    if (gridMinHeight) st.height='fit-content';
-    st.paddingRight='6px';
-    //---
-  }
-  });
-  
-  Conet.grid(h);
+  if (withRecent) {
+    if (!url.path) grid({path:'recent',trailer:false});
+    grid({path:url.path,trailer:true//,nohead:true
+      });
+  } else 
+    grid({path:url.path,trailer:true});
   
   if (doFilterAnim) {
   let eli=-1;
@@ -815,21 +1000,19 @@ body {
 )();
 </script>
 
+<a style="display:none;" id="counter" class="countercontainer" href="https://www.homepage-counter.com/" title="Homepage Counter">
+<script language="Javascript" src="https://www.homepage-counter.com/counter.php?page=3e0a9c0"></script>
+</a>
 
 </body>
 </html>
 <script>
-//fr o,25
-//fr o,25,10
-//fr o,25,10,24
-//fr o,25,15
-//fr o,25,15,5
-//fr o,25,15,52
-//fr o,25,16
-//fr o,25,20
-//fr o,25,22
-//fr o,25,24
-//fr o,25,77
-//fr o,25,119
-//fr o,25,124
-//fr p,17,242
+//fr o,28
+//fr o,28,4
+//fr o,28,4,15
+//fr o,28,4,23
+//fr o,28,4,25
+//fr o,28,4,118
+//fr o,28,4,160
+//fr o,28,4,179
+//fr p,43,533

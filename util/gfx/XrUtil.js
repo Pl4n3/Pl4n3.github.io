@@ -6,12 +6,12 @@ import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFa
 let XrUtil={};
 (function(pself) {
   //---
-  let version='v.1.793 ',//FOLDORUPDATEVERSION
+  let version='v.1.807 ',//FOLDORUPDATEVERSION
       self=pself,ctrl0,ctrl1,gp0,gp1,camera,scene,room,vrPos,huds=[],hudMesh,
       hud={lines:['XrUtil '+version],cursor:{x:0.5,y:0.5,vis:false},buttons:[]},
       raycaster,INTERSECTED,hudCount=0,needDrawUi=false,input,uisc=2,gps,
       lastLogCount=1,euler=new THREE.Euler(0,1,0,'YXZ'),//inp,
-      tempMatrix=new THREE.Matrix4(),vt=new THREE.Vector3();
+      tempMatrix=new THREE.Matrix4(),vt=new THREE.Vector3(),rayed;
   self.flightSpeed=0.01;
   
   self.tryHideKeyboard=function() {
@@ -274,8 +274,9 @@ let XrUtil={};
     //--- not needed if inp would work
     window.addEventListener('keydown',keyDown);
     
-    self.menuHudPosition={s:'Hud',r:1,ms:'Position',autoval:1,setfunc:function(v) {
+    self.menuHudPosition={s:'Hud',lskey:'xrUtilHudPos',r:1,ms:'Position',autoval:1,setfunc:function(v) {
       //---
+      console.log('menuHudPosition.setfunc '+v);
       if (v=='Desktop') hudMesh.position.set(-0.15,0.1,-0.4);
       if (v=='Phone') hudMesh.position.set(-0.1,0,-0.17);
       if (v=='Away') hudMesh.position.set(-0.35,0.1,-0.4);
@@ -488,7 +489,7 @@ let XrUtil={};
   }
   function hudIntersects(i0,down) {
     //---
-    //onsole.log(i0.distance);
+    //console.log(i0.distance);
     if (i0) {
       if (INTERSECTED!=i0.object) {
         //if (INTERSECTED) INTERSECTED.material.emissive.setHex( INTERSECTED.currentHex );
@@ -568,7 +569,11 @@ let XrUtil={};
     camera.add(o);o.position.set(-0.15,0.1,-0.4);//o.rotation.y=0.3; //-0.15,0.1,-0.4
     
     let s=Conet.parseUrl().hudPos;
-    if (s) self.menuHudPosition.setfunc(s);
+    if (s) {
+      let m=self.menuHudPosition;
+      m.setfunc(s);
+      delete(m.lskey);
+    }
     
     //scene.add(o);
     
@@ -581,7 +586,8 @@ let XrUtil={};
     
     if (gps.pointers) {
     
-    let pointDown=false,rayed=gps.pointers.rayed;
+    let pointDown=false;
+    rayed=gps.pointers.rayed;
     
     function point(x,y,mode,e) {
       //---
@@ -1218,7 +1224,12 @@ let XrUtil={};
     return a;
     //...
   }
-  
+  self.etRayed=function(f) {
+    //---
+    if (f) rayed=f;
+    return rayed;
+    //...
+  }
   
   console.log('XrUtil '+version);
   //...
@@ -1237,19 +1248,22 @@ export { XrUtil };
 //fr o,6,15,100
 //fr o,6,15,104
 //fr o,6,15,104,6
+//fr o,6,18
 //fr o,6,18,3
 //fr o,6,18,5
-//fr o,6,24,37
-//fr o,6,24,41
-//fr o,6,24,43
-//fr o,6,24,45
+//fr o,6,20
+//fr o,6,24
+//fr o,6,24,42
+//fr o,6,24,46
+//fr o,6,24,48
+//fr o,6,24,50
 //fr o,6,26
-//fr o,6,28
+//fr o,6,27
 //fr o,6,28,17
 //fr o,6,30,1
 //fr o,6,32,12
 //fr o,6,32,19
 //fr o,6,32,23
 //fr o,6,32,25
-//fr o,6,34
-//fr p,6,362
+//fr o,6,35
+//fr p,18,423

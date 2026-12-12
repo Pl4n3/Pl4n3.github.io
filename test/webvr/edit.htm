@@ -52,7 +52,7 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
       inpLightColor,inpLightIntensity,//mFn,
       paint=false,paintmesh,scriptHandlers={rayObjsReset:rayObjsReset},
       mPindex,stats,rayNp,pdif,room,mGridSnap,//,gridf=0.1;
-      self=this,dadd,mPoint;
+      self=this,dadd,mPoint,url=Conet.parseUrl();
   
   /* issues */ {
     //---
@@ -61,6 +61,16 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
     //...
   }
   
+  function onSelPointChange() {
+    //---
+    let p=sels[0].position;
+    mPoint.ms=Conet.f4(p.x)+' '+Conet.f4(p.y)+' '+Conet.f4(p.z);
+    xrUtil.setNeedDrawUi();
+    
+    let mc=openPropsMenu();
+    if (mc) Menu.getTf().value=mc.valuef();
+    //...
+  }
   
   function init() {
     //---
@@ -400,6 +410,7 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
     xrUtil.initHud();
     let m2m;//base for hud menus that also are in 2d menu
     
+    
     /* hud buttons 0 */ {
       
       xrUtil.hud.buttons=[
@@ -726,27 +737,28 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
           if (m.userData.onchange) m.userData.onchange(p);
           Conet.handlerRun('pointChange',m);
         }
-        let p=sels[0].position;
-        mPoint.ms=Conet.f4(p.x)+' '+Conet.f4(p.y)+' '+Conet.f4(p.z);
-        //onsole.log(this.d6);
+        onSelPointChange();
+        //let p=sels[0].position;
+        //mPoint.ms=Conet.f4(p.x)+' '+Conet.f4(p.y)+' '+Conet.f4(p.z);
+        ////onsole.log(this.d6);
         //...
       }
       
       let x=0.73,y=0.535;
       xrUtil.hud.buttons.push(
-        {s:'🡓',x:x,y:y,w:0.1,h:0.08,ondown:ondown6,d6:{y:-1}},
-        {s:'🡑',dx:0.02,ondown:ondown6,d6:{y:1}},
-        {s:'🡗',x:x,y:y+0.1,w:0.1,h:0.08,ondown:ondown6,d6:{z:1}},
-        {s:'🡕',dx:0.02,ondown:ondown6,d6:{z:-1}},
-        {s:'🡐',x:x,y:y+0.2,w:0.1,h:0.08,ondown:ondown6,d6:{x:-1}},
-        {s:'🡒',dx:0.02,ondown:ondown6,d6:{x:1}}
+        {s:'↓',x:x,y:y,w:0.1,h:0.08,ondown:ondown6,d6:{y:-1}},//🡓⇓
+        {s:'↑',dx:0.02,ondown:ondown6,d6:{y:1}},//🡑
+        {s:'↙',x:x,y:y+0.1,w:0.1,h:0.08,ondown:ondown6,d6:{z:1}},//🡗
+        {s:'↗',dx:0.02,ondown:ondown6,d6:{z:-1}},
+        {s:'←',x:x,y:y+0.2,w:0.1,h:0.08,ondown:ondown6,d6:{x:-1}},//🡐
+        {s:'→',dx:0.02,ondown:ondown6,d6:{x:1}}//🡒
       );
       //...
     }
     
     //\u25b2 \u25bc
     
-    const version='v.0.2113 ';//FOLDORUPDATEVERSION
+    const version='v.0.2189 ';//FOLDORUPDATEVERSION
     xrUtil.log('Edit '+version);
     
     //
@@ -862,7 +874,7 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
     
     function point(x,y,mode,e) {
       //---
-      //onsole.log('point mode='+mode);
+      //onsole.log('point mode='+mode+' x:'+x+' y:'+y);
       
       if (!self.mEditMode.checked) return;
       
@@ -897,6 +909,8 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
           }
           updateMesh();
         }
+        
+        onSelPointChange();  
         return;
       }
       
@@ -905,7 +919,7 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
       //let a=raycaster.intersectObjects(scene.children,(mode==2)?false:true);
       //checkRayObjs();
       let a=raycaster.intersectObjects(xrUtil.rayObjs,(mode==2)||1?false:true);
-      
+      //onsole.log(xrUtil.rayObjs);
       //onsole.log('point a.len='+a.length);
       let np=undefined,hudo=undefined,paintco=undefined,co;
       pdif.set(0,0,0);
@@ -1136,6 +1150,7 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
       let p=sels[0];this._p=p;
       let i=points.indexOf(p);
       console.log('p.i='+i);
+      //console.trace();
       let op=p.userData.op||{};
       //if (p.userData.onserialize) p.userData.onserialize();
       let ph=p.position;
@@ -1257,9 +1272,11 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
     //  } else dirLoaded(localStorage[lsKey+'dir']);
     //}
     
+    let o5=url.o5;
+    
     let h=xrUtil.fileMenu({path:'/anim/w3dit/scene',setExamples:setExamples
       ,load:load,serialize:serialize//loadfn:loadfn//,dirLoaded:dirLoaded
-      ,lsKey:lsKey
+      ,lsKey:lsKey,skipStartLoad:o5?1:0
       });
     //mFn=h.mFn;
     
@@ -1375,188 +1392,246 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
     clock=new THREE.Clock();
     
     
+    //let p=
+    pointAdd({x:0,y:0,z:0});pointAdd({x:0.1,y:0,z:0});pointAdd({x:0.2,y:0,z:0});pointAdd({x:0.3,y:0,z:0});
+    rayObjsReset();
+    
+    //onsole.log('init '+points.length);
     if (0)
-    Conet.download({fn:'/shooter/objs/templar/o5.txt',base:points[3],f:function(v) {
+    Conet.download({fn:'/shooter/objs/templar/o5.txt',f:function(v) {
       //---
+      let p=pointAdd({x:0,y:0,z:0});
+      if (1) return;
       var o=Pd5.load(v);
       o.scale=1;
       Pd5.animStart(o,'stand2');
-      threeEnv.base=this.base;
+      threeEnv.base=p;//room;//this.base;
       threeAddObj(o,0,0,0,0.5);
       o.calcVertNorms=1;
+      rayObjsReset();
       //...
     }
     });
     
     
     //----group
-    
-    let currentGroup=undefined,mgroup0,mgroup1;
-    
-    function groupAddSels() {
-      //---
-      if (sels.length==0) { log('Nothing selected.');return; }
+    /* group */ {
       
-      //onsole.log(sels[0]);
-      let gr=currentGroup,//this._group,
-          cadd=0,calready=0;
-          
-      if (gr===undefined) {
-        //onsole.log('create new group name nao.');
-        let h={},c=0;
+      let currentGroup=undefined,mgroup0,mgroup1;
+      
+      function groupAddSels() {
+        //---
+        if (sels.length==0) { log('Nothing selected.');return; }
+        
+        //onsole.log(sels[0]);
+        let gr=currentGroup,//this._group,
+            cadd=0,calready=0;
+            
+        if (gr===undefined) {
+          //onsole.log('create new group name nao.');
+          let h={},c=0;
+          for (let p of points) {
+            let op=p.userData.op;
+            if (!op.groups) continue;
+            for (let g of op.groups) if (!h[g]) { h[g]=1;c++; }
+          }
+          while (h[c]) c++;
+          console.log(h);
+          gr=c;
+          currentGroup=c;
+          mgroup0.s=''+currentGroup;
+          mgroup1.s=''+currentGroup;
+          log('Created new group "'+c+'".');
+        }    
+            
+        for (let m of sels) {
+          let op=m.userData.op;
+          if (!op.groups) op.groups=[];
+          if (op.groups.indexOf(gr)==-1) {
+            op.groups.push(gr);
+            cadd++;
+          } else calready++;
+        }
+        log('Added '+cadd+' to group'// "'+gr+'"'
+          +((calready>0)?' ('+calready+' already in group)':'')
+          +'.'
+          //+' (now ..).'
+        );
+        //onsole.log(this._group);
+        //...
+      }
+      
+      function groupDelSels() {
+        //---
+        if (sels.length==0) { log('Points have to be selected.');return; }
+        let gr=currentGroup;
+        if (gr===undefined) { log('A current group has to be set.');return; }
+        
+        let c=0;
+        for (let m of sels) {
+          let op=m.userData.op;
+          if (!op.groups) continue;
+          let i=op.groups.indexOf(gr);
+          if (i!=-1) {
+            if (op.groups.length==1) delete(op.groups);
+            else op.groups.splice(i,1);
+            c++;
+          } 
+        }
+        
+        log('Deleted '+c+' points from group.');
+        //...
+      }
+      
+      function groupSelect() {
+        //---
+        let gr=currentGroup,//this._group,
+            c=0;
         for (let p of points) {
           let op=p.userData.op;
           if (!op.groups) continue;
-          for (let g of op.groups) if (!h[g]) { h[g]=1;c++; }
+          if (op.groups.indexOf(gr)==-1) continue;
+          if (select(p,{nolog:1})) c++;
         }
-        while (h[c]) c++;
-        console.log(h);
-        gr=c;
-        currentGroup=c;
-        mgroup0.s=''+currentGroup;
-        mgroup1.s=''+currentGroup;
-        log('Created new group "'+c+'".');
-      }    
-          
-      for (let m of sels) {
-        let op=m.userData.op;
-        if (!op.groups) op.groups=[];
-        if (op.groups.indexOf(gr)==-1) {
-          op.groups.push(gr);
-          cadd++;
-        } else calready++;
-      }
-      log('Added '+cadd+' to group'// "'+gr+'"'
-        +((calready>0)?' ('+calready+' already in group)':'')
-        +'.'
-        //+' (now ..).'
-      );
-      //onsole.log(this._group);
-      //...
-    }
-    
-    function groupDelSels() {
-      //---
-      if (sels.length==0) { log('Points have to be selected.');return; }
-      let gr=currentGroup;
-      if (gr===undefined) { log('A current group has to be set.');return; }
-      
-      let c=0;
-      for (let m of sels) {
-        let op=m.userData.op;
-        if (!op.groups) continue;
-        let i=op.groups.indexOf(gr);
-        if (i!=-1) {
-          if (op.groups.length==1) delete(op.groups);
-          else op.groups.splice(i,1);
-          c++;
-        } 
+        log('Selected '+c+' point from group.');// "'+gr+'".');
+        //...
       }
       
-      log('Deleted '+c+' points from group.');
-      //...
-    }
-    
-    function groupSelect() {
-      //---
-      let gr=currentGroup,//this._group,
-          c=0;
-      for (let p of points) {
-        let op=p.userData.op;
-        if (!op.groups) continue;
-        if (op.groups.indexOf(gr)==-1) continue;
-        if (select(p,{nolog:1})) c++;
-      }
-      log('Selected '+c+' point from group.');// "'+gr+'".');
-      //...
-    }
-    
-    function groupSetCurrent() {
-      //---
-      if (sels.length==0) { log('Nothing selected.');return; }
-      
-      let groups=sels[0].userData.op.groups;
-      if (!groups) currentGroup=undefined;
-      else {
-        if (!currentGroup) currentGroup=groups[0];
+      function groupSetCurrent() {
+        //---
+        if (sels.length==0) { log('Nothing selected.');return; }
+        
+        let groups=sels[0].userData.op.groups;
+        if (!groups) currentGroup=undefined;
         else {
-          let i=groups.indexOf(currentGroup);
-          if (i==groups.length-1) currentGroup=undefined;
-          else currentGroup=groups[i+1];
+          if (!currentGroup) currentGroup=groups[0];
+          else {
+            let i=groups.indexOf(currentGroup);
+            if (i==groups.length-1) currentGroup=undefined;
+            else currentGroup=groups[i+1];
+          }
         }
+        log('CurrentGroup is "'+currentGroup+'".');
+        mgroup0.s=''+currentGroup+' \u25bc';
+        mgroup1.s=''+currentGroup+' \u25b2';
+        //onsole.log(groups);
+        //...
       }
-      log('CurrentGroup is "'+currentGroup+'".');
-      mgroup0.s=''+currentGroup+' \u25bc';
-      mgroup1.s=''+currentGroup+' \u25b2';
-      //onsole.log(groups);
-      //...
+      
+      function groupCopy(gr,dx,dy,dz) {
+        //---
+        let c=0;
+        for (let p of points) {
+          let op=p.userData.op;
+          if (!op.groups) continue;
+          if (op.groups.indexOf(gr)==-1) continue;
+          //if (select(p,{nolog:1})) c++;
+          let op0=Conet.hcopy(op,{x:op.x+dx,y:op.y+dy,z:op.z+dz},undefined,{groups:1},1);
+          //onsole.log(op0);
+          let m=pointAdd(op0);
+          
+          //rayObjsReset();
+          //select(undefined);
+          //select(m);
+          Conet.handlerRun('pointPropsChanged',undefined,m);
+          
+          c++;
+        }
+        rayObjsReset();
+        log('Point copied: '+c);
+        //...
+      }
+      
+      self.groupCopy=groupCopy;
+      //definition for both hub & menu
+      let f,a=[
+      mgroup0={s:'undefined \u25bc',ms:'current group',x:0.5,y:0.4,w:0.4,h:0.1,stay:1,autoSub0:0,sub:[
+        mgroup1={s:'undefined \u25b2',ms:'current group',x:0.5,y:0.4,w:0.4,h:0.1},
+        {s:'Set current',dy:0.01,vertCenter:1,stay:1,ondown:f=groupSetCurrent,actionf:f},
+        {s:'Add selected',dy:0.01,vertCenter:1,stay:1,ondown:f=groupAddSels,actionf:f},
+        {s:'Del selected',dy:0.01,vertCenter:1,stay:1,ondown:f=groupDelSels,actionf:f},
+        {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,ondown:f=groupSelect,actionf:f}
+      ]}
+      
+      /*,
+      {s:'Group 1',ms:'count:0',dy:0.01,stay:1,autoSub0:1,sub:[
+        {s:'Add Sels',dy:0.01,vertCenter:1,stay:1,_group:1,ondown:f=groupAddSels,actionf:f},
+        {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,_group:1,ondown:f=groupSelect,actionf:f}
+      ]},
+      {s:'Group 2',ms:'count:0',dy:0.01,stay:1,autoSub0:1,sub:[
+        //{s:'Group 2',x:0.5,y:0.4,w:0.4,h:0.1},
+        {s:'Add Sels',dy:0.01,vertCenter:1,stay:1,_group:2,ondown:f=groupAddSels,actionf:f},
+        {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,_group:2,ondown:f=groupSelect,actionf:f}
+      ]},
+      {s:'Group 3',ms:'count:0',dy:0.01,stay:1,autoSub0:1,sub:[
+        {s:'Add Sels',dy:0.01,vertCenter:1,stay:1,_group:3,ondown:f=groupAddSels,actionf:f},
+        {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,_group:3,ondown:f=groupSelect,actionf:f}
+      ]},
+      {s:'Group 4',ms:'count:0',dy:0.01,stay:1,autoSub0:1,sub:[
+        {s:'Add Sels',dy:0.01,vertCenter:1,stay:1,_group:4,ondown:f=groupAddSels,actionf:f},
+        {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,_group:4,ondown:f=groupSelect,actionf:f}
+      ]}
+      */
+      
+      ];//);
+      m2m.sub=m2m.sub.concat(a);
+      mmain.sub=mmain.sub.concat(a);
+      
+      //threeInitSkybox();
+      //scene.add(threeEnv.skyMesh);
+      ////threeEnv.skyMesh.visible=false;
+      //console.log(threeEnv.skyMesh);
+      //console.log(scene);
     }
     
-    function groupCopy(gr,dx,dy,dz) {
-      //---
-      let c=0;
-      for (let p of points) {
-        let op=p.userData.op;
-        if (!op.groups) continue;
-        if (op.groups.indexOf(gr)==-1) continue;
-        //if (select(p,{nolog:1})) c++;
-        let op0=Conet.hcopy(op,{x:op.x+dx,y:op.y+dy,z:op.z+dz},undefined,{groups:1},1);
-        //onsole.log(op0);
-        let m=pointAdd(op0);
-        
-        //rayObjsReset();
-        //select(undefined);
-        //select(m);
-        Conet.handlerRun('pointPropsChanged',undefined,m);
-        
-        c++;
-      }
-      rayObjsReset();
-      log('Point copied: '+c);
-      //...
-    }
     
-    self.groupCopy=groupCopy;
-    //definition for both hub & menu
-    let f,a=[
-    mgroup0={s:'undefined \u25bc',ms:'current group',x:0.5,y:0.4,w:0.4,h:0.1,stay:1,autoSub0:0,sub:[
-      mgroup1={s:'undefined \u25b2',ms:'current group',x:0.5,y:0.4,w:0.4,h:0.1},
-      {s:'Set current',dy:0.01,vertCenter:1,stay:1,ondown:f=groupSetCurrent,actionf:f},
-      {s:'Add selected',dy:0.01,vertCenter:1,stay:1,ondown:f=groupAddSels,actionf:f},
-      {s:'Del selected',dy:0.01,vertCenter:1,stay:1,ondown:f=groupDelSels,actionf:f},
-      {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,ondown:f=groupSelect,actionf:f}
-    ]}
-    
-    /*,
-    {s:'Group 1',ms:'count:0',dy:0.01,stay:1,autoSub0:1,sub:[
-      {s:'Add Sels',dy:0.01,vertCenter:1,stay:1,_group:1,ondown:f=groupAddSels,actionf:f},
-      {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,_group:1,ondown:f=groupSelect,actionf:f}
-    ]},
-    {s:'Group 2',ms:'count:0',dy:0.01,stay:1,autoSub0:1,sub:[
-      //{s:'Group 2',x:0.5,y:0.4,w:0.4,h:0.1},
-      {s:'Add Sels',dy:0.01,vertCenter:1,stay:1,_group:2,ondown:f=groupAddSels,actionf:f},
-      {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,_group:2,ondown:f=groupSelect,actionf:f}
-    ]},
-    {s:'Group 3',ms:'count:0',dy:0.01,stay:1,autoSub0:1,sub:[
-      {s:'Add Sels',dy:0.01,vertCenter:1,stay:1,_group:3,ondown:f=groupAddSels,actionf:f},
-      {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,_group:3,ondown:f=groupSelect,actionf:f}
-    ]},
-    {s:'Group 4',ms:'count:0',dy:0.01,stay:1,autoSub0:1,sub:[
-      {s:'Add Sels',dy:0.01,vertCenter:1,stay:1,_group:4,ondown:f=groupAddSels,actionf:f},
-      {s:'Select'  ,dy:0.01,vertCenter:1,stay:1,_group:4,ondown:f=groupSelect,actionf:f}
-    ]}
-    */
-    
-    ];//);
-    m2m.sub=m2m.sub.concat(a);
-    mmain.sub=mmain.sub.concat(a);
-    
-    //threeInitSkybox();
-    //scene.add(threeEnv.skyMesh);
-    ////threeEnv.skyMesh.visible=false;
-    //console.log(threeEnv.skyMesh);
-    //console.log(scene);
     initSkybox();
+    
+    if (o5) /* */ {
+      //---
+      load(JSON.stringify(
+      {
+      //"pt":{"x":-1.2262,"y":-0.029,"z":-1.0471},
+      //"pc":{"x":0.0436,"y":-0.511,"z":-1.6091},
+      
+      "pt":{"x":-0.8724,"y":-0.1195,"z":-1.3948},
+      "pc":{"x":-1.6788,"y":-0.1193,"z":-1.7474},
+      
+      "camLights":[{"x":-1,"y":0,"z":0,"intensity":1}],
+      "paint":{"color":[0,0,0,0.03],"radius":3,"specColor":[43,43,43,0.1],"normColor":[128,128,255,0.1],"normMode":"down"},
+      "gridSnap":0.02,
+      "points":[
+       {"x":-0.5956,"y":-0.0555,"z":-0.9299}
+      ,{"x":-0.6594,"y":-0.2026,"z":-1.0251}
+      ,{"x":-0.6618,"y":-0.1213,"z":-0.927}
+      ,{"x":-0.7225,"y":-0.0977,"z":-0.8342}
+      ,{"x":-0.7102,"y":-0.2649,"z":-0.9688}
+      ,{"x":-0.7664,"y":-0.2933,"z":-0.7759}
+      ,{"x":-0.6021,"y":-0.1933,"z":-0.8275}
+      ,{"x":-0.8593,"y":-0.2552,"z":-1.3704,"script":"/anim/w3dit/script/pd5.js","fn":o5//"/blog/2025/mushroom.o5.json"
+        ,"sc":0.01}
+      ,{"x":0,"y":0,"z":0}
+      ,{"x":0,"y":0,"z":0}
+      ,{"x":0,"y":0,"z":0}
+      ,{"x":0,"y":0,"z":0}
+      ,{"x":0,"y":0,"z":0}
+      ],
+      "faces":[
+       {"v0":1,"v1":2,"v2":0}
+      ],
+      "lines":[
+       {"l":0.215,"v0":4,"v1":3}
+      ,{"l":0.2087,"v0":3,"v1":5}
+      ,{"l":0.2029,"v0":5,"v1":4}
+      ,{"l":0.1991,"v0":5,"v1":6}
+      ,{"l":0.1539,"v0":3,"v1":6}
+      ,{"l":0.1918,"v0":4,"v1":6}
+      ]
+      }
+      ));
+      //...
+    }
+    
     //...
   }
   
@@ -1842,6 +1917,8 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
   
   function load(v) {
     //---reset
+    //onsole.log('load');
+    //console.trace();
     //onsole.log('points.length='+points.length);
     for (let i=points.length-1;i>=0;i--) pointRemove(points[i]);
     //for (let p of points) pointRemove(p);//scene.remove(p);
@@ -1857,7 +1934,6 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
     try {
     xrUtil.log('Loading '+v.length+'b.');
     let h=JSON.parse(v);
-    let url=Conet.parseUrl();
     let ph=url.startPos;if (ph) /* */ {
       //---
       ph=JSON.parse(ph);
@@ -2134,6 +2210,14 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
     renderer.render(scene,camera);
     //...
   }
+  
+  function openPropsMenu() {
+    //---
+    let mc=Menu.mcontrol;if (mc&&(mc.s!='Props')) mc=undefined;
+    return mc;
+    //...
+  }
+  
   function select(p,ps) {
     //---
     let l=sels.length,ret=undefined;
@@ -2151,7 +2235,7 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
         //p.userData.selected=0;
         //p.material=matPoint0;
       } else {
-        let mc=Menu.mcontrol;if (mc&&(mc.s!='Props')) mc=undefined;
+        let mc=openPropsMenu();//Menu.mcontrol;if (mc&&(mc.s!='Props')) mc=undefined;
         if ((sels.length>0)&&mc) select(undefined);
         sels.push(p);ret=1;
         p.material=matPointSel;
@@ -2162,7 +2246,8 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
           inpLightColor.s=l.color.getHexString();
           inpLightIntensity.s=l.intensity+'';
         }
-        if (mc) Menu.getTf().value=mc.valuef();
+        //if (mc) Menu.getTf().value=mc.valuef();
+        onSelPointChange();
         //console.log(p);
       }
       if (p.userData.onSelect) p.userData.onSelect();
@@ -2295,34 +2380,37 @@ import { XrUtil } from '/util/gfx/XrUtil.js';
 </html>
 <script>
 //fr o,38
-//fr o,38,20
-//fr o,38,20,75,7
-//fr o,38,20,75,9
-//fr o,38,20,75,11
-//fr o,38,20,75,13
-//fr o,38,20,75,17
-//fr o,38,20,75,19
-//fr o,38,20,75,21
-//fr o,38,20,75,23
-//fr o,38,20,75,27
-//fr o,38,20,75,74
-//fr o,38,20,77,3,8
-//fr o,38,20,91,60
-//fr o,38,20,91,73
-//fr o,38,20,91,92
-//fr o,38,20,91,98
-//fr o,38,20,91,141
-//fr o,38,20,136
-//fr o,38,20,170,21
-//fr o,38,20,212
-//fr o,38,29,3
-//fr o,38,32
-//fr o,38,33
-//fr o,38,33,10
-//fr o,38,33,11
-//fr o,38,38
-//fr o,38,42
-//fr o,38,42,17
-//fr o,38,53
+//fr o,38,21
+//fr o,38,21,75,7
+//fr o,38,21,75,9
+//fr o,38,21,75,11
+//fr o,38,21,75,13
+//fr o,38,21,75,17
+//fr o,38,21,75,19
+//fr o,38,21,75,21
+//fr o,38,21,75,23
+//fr o,38,21,75,27
+//fr o,38,21,75,74
+//fr o,38,21,77,3,8
+//fr o,38,21,92,60
+//fr o,38,21,92,73
+//fr o,38,21,92,92
+//fr o,38,21,92,98
+//fr o,38,21,92,141
+//fr o,38,21,94
+//fr o,38,21,94,1
+//fr o,38,21,166
+//fr o,38,21,171
+//fr o,38,21,171,18
+//fr o,38,21,171,21
+//fr o,38,21,196
+//fr o,38,21,197
+//fr o,38,21,278
+//fr o,38,30,3
+//fr o,38,34,10
+//fr o,38,34,11
+//fr o,38,43
+//fr o,38,43,18
 //fr o,38,54
-//fr p,2,281
+//fr o,38,56
+//fr p,7,300

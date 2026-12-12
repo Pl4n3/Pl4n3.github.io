@@ -131,6 +131,15 @@ body {
       minHeight=undefined;
       cells=[
       
+      {descr:'Bricks pattern from a bluebrix advent calendar.',
+      link:'/test/webvr/edit.htm?file=file:bricksAdvent&editMode=0&hudPos=Faraway',
+      img:'/blog/hub/editxr/bricksAdvent.jpg',
+      //minHeight:'150px',
+      date:'2026-12-12'
+      },
+      
+      
+      
       {descr:'Dark place.<br>'
       +'<a href="/test/webvr/edit.htm?file=file:action/cannCylSimple&editMode=0&scaleCfgI=1&hudPos=Away">► Away</a> '
       +'<a href="/test/webvr/edit.htm?file=file:action/cannCylSimple&editMode=0&scaleCfgI=0&hudPos=Away">► Near</a>'
@@ -509,6 +518,17 @@ body {
       
       cells=[
       
+      {descr:'Bricks pattern from a bluebrix advent calendar.',
+      link:'/test/webvr/edit.htm?file=file:bricksAdvent&editMode=0&hudPos=Faraway',
+      img:'/blog/hub/editxr/bricksAdvent.jpg',
+      //minHeight:'150px',
+      bgSize:'580px',
+      twoRows:1,
+      date:'2026-12-12'
+      },
+      
+      
+      
       {descr:'<span style="font-size:0.7em;"><a href="/blog/hub/fotos/2026herbst0.jpg" style="text-decoration:none;"><b>Autumn</b> 2026-11-16</a></span>',// spaeter mit link /photos
       img:'/blog/hub/fotos/2026herbst0.jpg',
       bgSize:'570px',
@@ -532,12 +552,13 @@ body {
       linkText:'View',
       date:'2026-11-19',
       img:'/blog/2026/mermaidSlawen.svg',
-      twoRows:1,
+      //twoRows:1,
       bgSize:'1000px',
       imgPos:'bottom center'
-      },
+      }
       
-      {descr:'Voxel Cave Strategy Trace Test',
+      /*
+      ,{descr:'Voxel Cave Strategy Trace Test',
       link:'/blog/hub/voxed/caveStrategyTrace.gif',
       linkText:'View',
       //date:'2026-10-01',
@@ -546,6 +567,7 @@ body {
       bgSize:'380px',
       //imgPos:'bottom center'
       }
+      */
       
       /*
       ,{descr:'Test: Added a spider running through the forest of the threejs r185 fog example.',
@@ -565,6 +587,18 @@ body {
     else /* */ {
       
       cells=0?[]:[
+      
+      
+      {descr:'Voxel Cave Strategy Trace Test',
+      link:'/blog/hub/voxed/caveStrategyTrace.gif',
+      linkText:'View',
+      //date:'2026-10-01',
+      img:'/blog/hub/voxed/caveStrategyTrace.gif',
+      //twoRows:1,
+      bgSize:'380px',
+      //imgPos:'bottom center'
+      },
+      
       
       {descr:'Test: Added a spider running through the forest of the threejs r185 fog example.',
       link:'/three/r185/examples/webgpu_custom_fog_pl.html',
@@ -934,7 +968,7 @@ body {
     //+'<a href="https://www.homepage-counter.com/" title="Homepage Counter">Counter</a><!-- Webcounter END CODE-->'
     ;
     
-    h.files.push({text:'Pl4n3 Hub Version 1.1.2 '+counter,//FOLDORUPDATEVERSION
+    h.files.push({text:'Pl4n3 Hub Version 1.1.14 '+counter,//FOLDORUPDATEVERSION
     draw:function(el) {
       //...
       let st=el.style;
@@ -1009,10 +1043,10 @@ body {
 <script>
 //fr o,28
 //fr o,28,4
-//fr o,28,4,15
+//fr o,28,4,13
 //fr o,28,4,23
 //fr o,28,4,25
 //fr o,28,4,118
 //fr o,28,4,160
 //fr o,28,4,179
-//fr p,43,533
+//fr p,40,148
